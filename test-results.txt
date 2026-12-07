@@ -1,0 +1,5 @@
+Recorded results from the prepared local portfolio package (not a GitHub CI run).
+test_invalid ... ok
+test_window ... ok
+
+2 tests passed.
