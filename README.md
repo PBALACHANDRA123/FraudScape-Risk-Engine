@@ -2,15 +2,17 @@
 
 AI-assisted portfolio reconstruction; not original historical source code.
 
-Rolling transaction window with illustrative heuristic risk scores. Uses synthetic data only. In-memory state is not persistent; inactive accounts are not globally evicted.
+## Scope
+Per-account deque and Decimal running total. Amortized constant window maintenance under bounded arithmetic; explicit eviction scans accounts in O(A). Eviction requires a trusted monotonic event-time watermark and is not automatically scheduled. In-memory single-process API only. Benchmark compares against a deliberately simple full-history scan, not a historical implementation.
 
-## Setup
-Python 3.10+. Install dependencies: `pip install -r requirements.txt`.
+## Run locally
+Python 3.11 or compatible environment.
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -v
+python benchmark.py
+uvicorn app:app
+```
 
-## Tests
-`python -m unittest -v`
-
-## Documentation
-See docs/design.md. Historical resume metrics are not independently reproduced.
-
-API: `uvicorn app:app` then visit localhost:8000/docs.
+## Evidence and limitations
+Historical resume metrics are not independently reproduced. See [design](docs/design.md) and [contributions](docs/contributions.md). Local evaluation results are specific to the stated workload and environment.
