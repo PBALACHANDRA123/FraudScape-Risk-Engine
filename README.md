@@ -1,16 +1,36 @@
-# FraudScape-Risk-Engine
+# FraudScape Risk Engine
 
-AI-assisted portfolio reconstruction; not original historical source code.
+Inspect explainable risk signals in a synthetic stream of transactions.
 
-Rolling transaction window with illustrative heuristic risk scores. Uses synthetic data only. In-memory state is not persistent; inactive accounts are not globally evicted.
+The engine scores transactions independently per account using a ten-minute sliding window. It flags large payments, bursts, and high cumulative spend. These thresholds illustrate rules-based triage and have no measured predictive validity. Amounts are integer cents and timestamps are nondecreasing epoch seconds.
 
-## Setup
-Python 3.10+. Install dependencies: `pip install -r requirements.txt`.
+## Run locally
 
-## Tests
-`python -m unittest -v`
+Use Python 3.11 or later. The core demo uses only the Python standard library.
 
-## Documentation
-See docs/design.md. Historical resume metrics are not independently reproduced.
+```sh
+python app.py
+```
 
-API: `uvicorn app:app` then visit localhost:8000/docs.
+Open http://127.0.0.1:8000 to edit the checked-in sample and run the analysis.
+
+```sh
+python -m unittest -v
+python benchmark.py
+docker build -t portfolio-app .
+docker run --rm -p 127.0.0.1:8000:8000 -v portfolio-data:/data portfolio-app
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser[Browser] --> API[HTTP JSON API]
+  API --> Engine[Analysis engine]
+  API --> Store[SQLite run history]
+  Tests[Tests and benchmark] --> Engine
+```
+
+`POST /api/run` accepts up to 64 KiB of JSON. The example input and expected output are in `public/sample.json` and `expected.json`. SQLite retains the last 100 successful results. The demo uses one shared on-disk store, so use synthetic data. It binds to loopback by default and needs a managed ingress with authentication and request limits for private data or an exposed deployment.
+
+Benchmarks use 100 warm-up calls and 1,000 timed calls against the sample. They exclude HTTP and SQLite overhead. The workflow builds and smoke-tests the image when GitHub Actions executes the workflow.

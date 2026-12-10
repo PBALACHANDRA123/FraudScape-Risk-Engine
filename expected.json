@@ -1,0 +1,1 @@
+{"transactions":[{"score":0,"signals":[]},{"score":0,"signals":[]},{"score":30,"signals":["large_payment"]},{"score":90,"signals":["large_payment","payment_burst","high_window_spend"]}]}

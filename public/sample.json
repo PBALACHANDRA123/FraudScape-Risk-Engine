@@ -1,0 +1,24 @@
+{
+  "transactions": [
+    {
+      "account": "demo-1",
+      "time": 1000,
+      "cents": 2000
+    },
+    {
+      "account": "demo-1",
+      "time": 1010,
+      "cents": 3000
+    },
+    {
+      "account": "demo-1",
+      "time": 1020,
+      "cents": 60000
+    },
+    {
+      "account": "demo-1",
+      "time": 1030,
+      "cents": 50000
+    }
+  ]
+}
