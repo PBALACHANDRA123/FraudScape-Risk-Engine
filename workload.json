@@ -1,0 +1,5004 @@
+{
+  "transactions": [
+    {
+      "account": "user-010",
+      "time": 29653,
+      "cents": 602
+    },
+    {
+      "account": "user-086",
+      "time": 29714,
+      "cents": 1012
+    },
+    {
+      "account": "user-003",
+      "time": 30155,
+      "cents": 2053
+    },
+    {
+      "account": "user-001",
+      "time": 30209,
+      "cents": 1381
+    },
+    {
+      "account": "user-078",
+      "time": 30286,
+      "cents": 19376
+    },
+    {
+      "account": "user-025",
+      "time": 30822,
+      "cents": 550
+    },
+    {
+      "account": "user-112",
+      "time": 30975,
+      "cents": 5047
+    },
+    {
+      "account": "user-035",
+      "time": 31470,
+      "cents": 1391
+    },
+    {
+      "account": "user-047",
+      "time": 31572,
+      "cents": 1148
+    },
+    {
+      "account": "user-006",
+      "time": 31732,
+      "cents": 13200
+    },
+    {
+      "account": "user-097",
+      "time": 31795,
+      "cents": 1170
+    },
+    {
+      "account": "user-107",
+      "time": 33133,
+      "cents": 14433
+    },
+    {
+      "account": "user-030",
+      "time": 33137,
+      "cents": 3825
+    },
+    {
+      "account": "user-002",
+      "time": 33385,
+      "cents": 4818
+    },
+    {
+      "account": "user-012",
+      "time": 33432,
+      "cents": 4976
+    },
+    {
+      "account": "user-001",
+      "time": 33530,
+      "cents": 4268
+    },
+    {
+      "account": "user-020",
+      "time": 33594,
+      "cents": 2821
+    },
+    {
+      "account": "user-078",
+      "time": 33688,
+      "cents": 6052
+    },
+    {
+      "account": "user-053",
+      "time": 33770,
+      "cents": 7091
+    },
+    {
+      "account": "user-042",
+      "time": 34163,
+      "cents": 4536
+    },
+    {
+      "account": "user-041",
+      "time": 34237,
+      "cents": 4120
+    },
+    {
+      "account": "user-090",
+      "time": 34244,
+      "cents": 6146
+    },
+    {
+      "account": "user-042",
+      "time": 34570,
+      "cents": 3252
+    },
+    {
+      "account": "user-067",
+      "time": 34650,
+      "cents": 4444
+    },
+    {
+      "account": "user-073",
+      "time": 34826,
+      "cents": 4906
+    },
+    {
+      "account": "user-109",
+      "time": 34932,
+      "cents": 29181
+    },
+    {
+      "account": "user-002",
+      "time": 35027,
+      "cents": 17124
+    },
+    {
+      "account": "user-001",
+      "time": 35060,
+      "cents": 226
+    },
+    {
+      "account": "user-061",
+      "time": 35075,
+      "cents": 2292
+    },
+    {
+      "account": "user-032",
+      "time": 35250,
+      "cents": 7340
+    },
+    {
+      "account": "user-032",
+      "time": 35257,
+      "cents": 9700
+    },
+    {
+      "account": "user-064",
+      "time": 35337,
+      "cents": 6869
+    },
+    {
+      "account": "user-116",
+      "time": 35356,
+      "cents": 5018
+    },
+    {
+      "account": "user-044",
+      "time": 35591,
+      "cents": 2143
+    },
+    {
+      "account": "user-011",
+      "time": 35672,
+      "cents": 38600
+    },
+    {
+      "account": "user-107",
+      "time": 35905,
+      "cents": 4081
+    },
+    {
+      "account": "user-077",
+      "time": 35907,
+      "cents": 931
+    },
+    {
+      "account": "user-059",
+      "time": 36013,
+      "cents": 1519
+    },
+    {
+      "account": "user-046",
+      "time": 36077,
+      "cents": 2109
+    },
+    {
+      "account": "user-037",
+      "time": 36147,
+      "cents": 7336
+    },
+    {
+      "account": "user-102",
+      "time": 36270,
+      "cents": 1552
+    },
+    {
+      "account": "user-019",
+      "time": 36337,
+      "cents": 373
+    },
+    {
+      "account": "user-003",
+      "time": 36378,
+      "cents": 2649
+    },
+    {
+      "account": "user-007",
+      "time": 36442,
+      "cents": 458
+    },
+    {
+      "account": "user-002",
+      "time": 36461,
+      "cents": 2985
+    },
+    {
+      "account": "user-048",
+      "time": 36670,
+      "cents": 39106
+    },
+    {
+      "account": "user-014",
+      "time": 36803,
+      "cents": 6431
+    },
+    {
+      "account": "user-036",
+      "time": 36827,
+      "cents": 1291
+    },
+    {
+      "account": "user-018",
+      "time": 36832,
+      "cents": 700
+    },
+    {
+      "account": "user-003",
+      "time": 36897,
+      "cents": 3358
+    },
+    {
+      "account": "user-004",
+      "time": 36944,
+      "cents": 2674
+    },
+    {
+      "account": "user-044",
+      "time": 37041,
+      "cents": 11181
+    },
+    {
+      "account": "user-061",
+      "time": 37082,
+      "cents": 623
+    },
+    {
+      "account": "user-003",
+      "time": 37162,
+      "cents": 3009
+    },
+    {
+      "account": "user-055",
+      "time": 37189,
+      "cents": 3064
+    },
+    {
+      "account": "user-009",
+      "time": 37230,
+      "cents": 3090
+    },
+    {
+      "account": "user-004",
+      "time": 37351,
+      "cents": 1030
+    },
+    {
+      "account": "user-022",
+      "time": 37352,
+      "cents": 598
+    },
+    {
+      "account": "user-028",
+      "time": 37367,
+      "cents": 1669
+    },
+    {
+      "account": "user-002",
+      "time": 37395,
+      "cents": 73737
+    },
+    {
+      "account": "user-045",
+      "time": 37464,
+      "cents": 41013
+    },
+    {
+      "account": "user-075",
+      "time": 37473,
+      "cents": 10307
+    },
+    {
+      "account": "user-006",
+      "time": 37546,
+      "cents": 2368
+    },
+    {
+      "account": "user-016",
+      "time": 37560,
+      "cents": 7577
+    },
+    {
+      "account": "user-004",
+      "time": 37685,
+      "cents": 3723
+    },
+    {
+      "account": "user-012",
+      "time": 37718,
+      "cents": 1327
+    },
+    {
+      "account": "user-036",
+      "time": 37734,
+      "cents": 2177
+    },
+    {
+      "account": "user-039",
+      "time": 37735,
+      "cents": 4231
+    },
+    {
+      "account": "user-005",
+      "time": 37743,
+      "cents": 10568
+    },
+    {
+      "account": "user-061",
+      "time": 37788,
+      "cents": 3523
+    },
+    {
+      "account": "user-023",
+      "time": 37814,
+      "cents": 967
+    },
+    {
+      "account": "user-100",
+      "time": 37820,
+      "cents": 2169
+    },
+    {
+      "account": "user-044",
+      "time": 37874,
+      "cents": 3635
+    },
+    {
+      "account": "user-088",
+      "time": 37982,
+      "cents": 3168
+    },
+    {
+      "account": "user-005",
+      "time": 37994,
+      "cents": 8447
+    },
+    {
+      "account": "user-078",
+      "time": 38034,
+      "cents": 1889
+    },
+    {
+      "account": "user-002",
+      "time": 38054,
+      "cents": 1481
+    },
+    {
+      "account": "user-092",
+      "time": 38087,
+      "cents": 805
+    },
+    {
+      "account": "user-013",
+      "time": 38142,
+      "cents": 5394
+    },
+    {
+      "account": "user-084",
+      "time": 38150,
+      "cents": 4006
+    },
+    {
+      "account": "user-067",
+      "time": 38200,
+      "cents": 306
+    },
+    {
+      "account": "user-018",
+      "time": 38330,
+      "cents": 6974
+    },
+    {
+      "account": "user-085",
+      "time": 38340,
+      "cents": 3903
+    },
+    {
+      "account": "user-020",
+      "time": 38393,
+      "cents": 658
+    },
+    {
+      "account": "user-060",
+      "time": 38446,
+      "cents": 1707
+    },
+    {
+      "account": "user-030",
+      "time": 38448,
+      "cents": 7055
+    },
+    {
+      "account": "user-008",
+      "time": 38478,
+      "cents": 1200
+    },
+    {
+      "account": "user-000",
+      "time": 38512,
+      "cents": 813
+    },
+    {
+      "account": "user-007",
+      "time": 38513,
+      "cents": 36531
+    },
+    {
+      "account": "user-002",
+      "time": 38514,
+      "cents": 5892
+    },
+    {
+      "account": "user-000",
+      "time": 38545,
+      "cents": 8088
+    },
+    {
+      "account": "user-030",
+      "time": 38641,
+      "cents": 376
+    },
+    {
+      "account": "user-015",
+      "time": 38659,
+      "cents": 4419
+    },
+    {
+      "account": "user-015",
+      "time": 38689,
+      "cents": 853
+    },
+    {
+      "account": "user-076",
+      "time": 38728,
+      "cents": 2894
+    },
+    {
+      "account": "user-008",
+      "time": 38740,
+      "cents": 445
+    },
+    {
+      "account": "user-042",
+      "time": 38753,
+      "cents": 3931
+    },
+    {
+      "account": "user-010",
+      "time": 38841,
+      "cents": 5302
+    },
+    {
+      "account": "user-073",
+      "time": 38860,
+      "cents": 6453
+    },
+    {
+      "account": "user-006",
+      "time": 38873,
+      "cents": 2239
+    },
+    {
+      "account": "user-044",
+      "time": 38886,
+      "cents": 28032
+    },
+    {
+      "account": "user-071",
+      "time": 38898,
+      "cents": 3636
+    },
+    {
+      "account": "user-013",
+      "time": 38921,
+      "cents": 1668
+    },
+    {
+      "account": "user-058",
+      "time": 38973,
+      "cents": 6248
+    },
+    {
+      "account": "user-062",
+      "time": 39010,
+      "cents": 7711
+    },
+    {
+      "account": "user-081",
+      "time": 39023,
+      "cents": 6174
+    },
+    {
+      "account": "user-008",
+      "time": 39036,
+      "cents": 6122
+    },
+    {
+      "account": "user-023",
+      "time": 39080,
+      "cents": 17101
+    },
+    {
+      "account": "user-110",
+      "time": 39094,
+      "cents": 7579
+    },
+    {
+      "account": "user-028",
+      "time": 39103,
+      "cents": 391
+    },
+    {
+      "account": "user-035",
+      "time": 39111,
+      "cents": 9236
+    },
+    {
+      "account": "user-070",
+      "time": 39125,
+      "cents": 2548
+    },
+    {
+      "account": "user-114",
+      "time": 39142,
+      "cents": 4787
+    },
+    {
+      "account": "user-002",
+      "time": 39145,
+      "cents": 4711
+    },
+    {
+      "account": "user-014",
+      "time": 39180,
+      "cents": 13559
+    },
+    {
+      "account": "user-024",
+      "time": 39192,
+      "cents": 7570
+    },
+    {
+      "account": "user-078",
+      "time": 39206,
+      "cents": 683
+    },
+    {
+      "account": "user-086",
+      "time": 39234,
+      "cents": 5829
+    },
+    {
+      "account": "user-098",
+      "time": 39312,
+      "cents": 6878
+    },
+    {
+      "account": "user-010",
+      "time": 39323,
+      "cents": 4302
+    },
+    {
+      "account": "user-054",
+      "time": 39405,
+      "cents": 8232
+    },
+    {
+      "account": "user-059",
+      "time": 39422,
+      "cents": 1889
+    },
+    {
+      "account": "user-086",
+      "time": 39423,
+      "cents": 5315
+    },
+    {
+      "account": "user-117",
+      "time": 39425,
+      "cents": 9323
+    },
+    {
+      "account": "user-004",
+      "time": 39458,
+      "cents": 3745
+    },
+    {
+      "account": "user-064",
+      "time": 39513,
+      "cents": 1101
+    },
+    {
+      "account": "user-025",
+      "time": 39517,
+      "cents": 6188
+    },
+    {
+      "account": "user-040",
+      "time": 39527,
+      "cents": 2472
+    },
+    {
+      "account": "user-099",
+      "time": 39531,
+      "cents": 1924
+    },
+    {
+      "account": "user-072",
+      "time": 39571,
+      "cents": 8782
+    },
+    {
+      "account": "user-076",
+      "time": 39584,
+      "cents": 6529
+    },
+    {
+      "account": "user-003",
+      "time": 39585,
+      "cents": 10112
+    },
+    {
+      "account": "user-016",
+      "time": 39646,
+      "cents": 7570
+    },
+    {
+      "account": "user-098",
+      "time": 39805,
+      "cents": 2848
+    },
+    {
+      "account": "user-111",
+      "time": 39811,
+      "cents": 494
+    },
+    {
+      "account": "user-072",
+      "time": 39847,
+      "cents": 3509
+    },
+    {
+      "account": "user-016",
+      "time": 39856,
+      "cents": 538
+    },
+    {
+      "account": "user-009",
+      "time": 39917,
+      "cents": 14449
+    },
+    {
+      "account": "user-103",
+      "time": 39968,
+      "cents": 9373
+    },
+    {
+      "account": "user-086",
+      "time": 39970,
+      "cents": 12415
+    },
+    {
+      "account": "user-058",
+      "time": 39987,
+      "cents": 594
+    },
+    {
+      "account": "user-001",
+      "time": 40001,
+      "cents": 10120
+    },
+    {
+      "account": "user-005",
+      "time": 40025,
+      "cents": 5675
+    },
+    {
+      "account": "user-079",
+      "time": 40049,
+      "cents": 25511
+    },
+    {
+      "account": "user-072",
+      "time": 40086,
+      "cents": 4317
+    },
+    {
+      "account": "user-006",
+      "time": 40108,
+      "cents": 8599
+    },
+    {
+      "account": "user-009",
+      "time": 40168,
+      "cents": 12473
+    },
+    {
+      "account": "user-107",
+      "time": 40187,
+      "cents": 5251
+    },
+    {
+      "account": "user-012",
+      "time": 40207,
+      "cents": 5336
+    },
+    {
+      "account": "user-057",
+      "time": 40306,
+      "cents": 1284
+    },
+    {
+      "account": "user-051",
+      "time": 40373,
+      "cents": 6012
+    },
+    {
+      "account": "user-000",
+      "time": 40437,
+      "cents": 4709
+    },
+    {
+      "account": "user-016",
+      "time": 40523,
+      "cents": 688
+    },
+    {
+      "account": "user-034",
+      "time": 40564,
+      "cents": 7205
+    },
+    {
+      "account": "user-025",
+      "time": 40567,
+      "cents": 1075
+    },
+    {
+      "account": "user-059",
+      "time": 40584,
+      "cents": 23555
+    },
+    {
+      "account": "user-005",
+      "time": 40585,
+      "cents": 7679
+    },
+    {
+      "account": "user-020",
+      "time": 40587,
+      "cents": 4725
+    },
+    {
+      "account": "user-015",
+      "time": 40590,
+      "cents": 495
+    },
+    {
+      "account": "user-065",
+      "time": 40602,
+      "cents": 1731
+    },
+    {
+      "account": "user-111",
+      "time": 40676,
+      "cents": 2299
+    },
+    {
+      "account": "user-039",
+      "time": 40685,
+      "cents": 1527
+    },
+    {
+      "account": "user-048",
+      "time": 40735,
+      "cents": 2016
+    },
+    {
+      "account": "user-000",
+      "time": 40831,
+      "cents": 3838
+    },
+    {
+      "account": "user-031",
+      "time": 40837,
+      "cents": 342
+    },
+    {
+      "account": "user-089",
+      "time": 40853,
+      "cents": 14755
+    },
+    {
+      "account": "user-041",
+      "time": 40856,
+      "cents": 5184
+    },
+    {
+      "account": "user-094",
+      "time": 40895,
+      "cents": 830
+    },
+    {
+      "account": "user-003",
+      "time": 40900,
+      "cents": 677
+    },
+    {
+      "account": "user-105",
+      "time": 40914,
+      "cents": 196
+    },
+    {
+      "account": "user-072",
+      "time": 40923,
+      "cents": 1022
+    },
+    {
+      "account": "user-079",
+      "time": 40930,
+      "cents": 5704
+    },
+    {
+      "account": "user-047",
+      "time": 40964,
+      "cents": 1603
+    },
+    {
+      "account": "user-015",
+      "time": 41006,
+      "cents": 1327
+    },
+    {
+      "account": "user-115",
+      "time": 41007,
+      "cents": 6727
+    },
+    {
+      "account": "user-056",
+      "time": 41026,
+      "cents": 3058
+    },
+    {
+      "account": "user-000",
+      "time": 41050,
+      "cents": 4549
+    },
+    {
+      "account": "user-028",
+      "time": 41161,
+      "cents": 361
+    },
+    {
+      "account": "user-052",
+      "time": 41168,
+      "cents": 1704
+    },
+    {
+      "account": "user-066",
+      "time": 41212,
+      "cents": 5246
+    },
+    {
+      "account": "user-012",
+      "time": 41244,
+      "cents": 892
+    },
+    {
+      "account": "user-006",
+      "time": 41248,
+      "cents": 19412
+    },
+    {
+      "account": "user-001",
+      "time": 41249,
+      "cents": 4723
+    },
+    {
+      "account": "user-002",
+      "time": 41304,
+      "cents": 1614
+    },
+    {
+      "account": "user-040",
+      "time": 41313,
+      "cents": 3499
+    },
+    {
+      "account": "user-065",
+      "time": 41337,
+      "cents": 1813
+    },
+    {
+      "account": "user-002",
+      "time": 41362,
+      "cents": 1847
+    },
+    {
+      "account": "user-007",
+      "time": 41414,
+      "cents": 7645
+    },
+    {
+      "account": "user-071",
+      "time": 41438,
+      "cents": 3826
+    },
+    {
+      "account": "user-116",
+      "time": 41454,
+      "cents": 1490
+    },
+    {
+      "account": "user-026",
+      "time": 41456,
+      "cents": 2535
+    },
+    {
+      "account": "user-108",
+      "time": 41483,
+      "cents": 2818
+    },
+    {
+      "account": "user-107",
+      "time": 41536,
+      "cents": 739
+    },
+    {
+      "account": "user-004",
+      "time": 41557,
+      "cents": 13534
+    },
+    {
+      "account": "user-029",
+      "time": 41618,
+      "cents": 2594
+    },
+    {
+      "account": "user-018",
+      "time": 41645,
+      "cents": 3713
+    },
+    {
+      "account": "user-039",
+      "time": 41647,
+      "cents": 7497
+    },
+    {
+      "account": "user-026",
+      "time": 41683,
+      "cents": 6797
+    },
+    {
+      "account": "user-093",
+      "time": 41747,
+      "cents": 156240
+    },
+    {
+      "account": "user-039",
+      "time": 41761,
+      "cents": 2077
+    },
+    {
+      "account": "user-094",
+      "time": 41764,
+      "cents": 1794
+    },
+    {
+      "account": "user-006",
+      "time": 41764,
+      "cents": 360
+    },
+    {
+      "account": "user-004",
+      "time": 41879,
+      "cents": 2495
+    },
+    {
+      "account": "user-004",
+      "time": 41881,
+      "cents": 2018
+    },
+    {
+      "account": "user-039",
+      "time": 41882,
+      "cents": 11677
+    },
+    {
+      "account": "user-043",
+      "time": 41889,
+      "cents": 3497
+    },
+    {
+      "account": "user-033",
+      "time": 41903,
+      "cents": 715
+    },
+    {
+      "account": "user-000",
+      "time": 41994,
+      "cents": 2503
+    },
+    {
+      "account": "user-002",
+      "time": 41997,
+      "cents": 6088
+    },
+    {
+      "account": "user-062",
+      "time": 41997,
+      "cents": 1829
+    },
+    {
+      "account": "burst-0",
+      "time": 42000,
+      "cents": 26000
+    },
+    {
+      "account": "burst-0",
+      "time": 42015,
+      "cents": 26000
+    },
+    {
+      "account": "burst-0",
+      "time": 42030,
+      "cents": 26000
+    },
+    {
+      "account": "burst-0",
+      "time": 42045,
+      "cents": 26000
+    },
+    {
+      "account": "user-016",
+      "time": 42058,
+      "cents": 1347
+    },
+    {
+      "account": "burst-0",
+      "time": 42060,
+      "cents": 26000
+    },
+    {
+      "account": "user-027",
+      "time": 42076,
+      "cents": 1988
+    },
+    {
+      "account": "user-005",
+      "time": 42089,
+      "cents": 857
+    },
+    {
+      "account": "user-015",
+      "time": 42091,
+      "cents": 4655
+    },
+    {
+      "account": "user-056",
+      "time": 42140,
+      "cents": 2935
+    },
+    {
+      "account": "user-086",
+      "time": 42140,
+      "cents": 303
+    },
+    {
+      "account": "user-020",
+      "time": 42154,
+      "cents": 5099
+    },
+    {
+      "account": "user-115",
+      "time": 42159,
+      "cents": 492
+    },
+    {
+      "account": "user-056",
+      "time": 42181,
+      "cents": 638
+    },
+    {
+      "account": "user-035",
+      "time": 42201,
+      "cents": 570
+    },
+    {
+      "account": "user-000",
+      "time": 42248,
+      "cents": 2112
+    },
+    {
+      "account": "user-092",
+      "time": 42252,
+      "cents": 2756
+    },
+    {
+      "account": "user-067",
+      "time": 42279,
+      "cents": 19470
+    },
+    {
+      "account": "burst-1",
+      "time": 42300,
+      "cents": 26000
+    },
+    {
+      "account": "user-039",
+      "time": 42309,
+      "cents": 1792
+    },
+    {
+      "account": "burst-1",
+      "time": 42315,
+      "cents": 26000
+    },
+    {
+      "account": "user-003",
+      "time": 42321,
+      "cents": 825
+    },
+    {
+      "account": "user-116",
+      "time": 42328,
+      "cents": 5341
+    },
+    {
+      "account": "burst-1",
+      "time": 42330,
+      "cents": 26000
+    },
+    {
+      "account": "burst-1",
+      "time": 42345,
+      "cents": 26000
+    },
+    {
+      "account": "burst-1",
+      "time": 42360,
+      "cents": 26000
+    },
+    {
+      "account": "user-005",
+      "time": 42383,
+      "cents": 841
+    },
+    {
+      "account": "user-106",
+      "time": 42388,
+      "cents": 20163
+    },
+    {
+      "account": "user-078",
+      "time": 42474,
+      "cents": 503
+    },
+    {
+      "account": "user-077",
+      "time": 42476,
+      "cents": 2570
+    },
+    {
+      "account": "user-041",
+      "time": 42490,
+      "cents": 3353
+    },
+    {
+      "account": "user-047",
+      "time": 42519,
+      "cents": 3249
+    },
+    {
+      "account": "user-008",
+      "time": 42570,
+      "cents": 1058
+    },
+    {
+      "account": "user-115",
+      "time": 42573,
+      "cents": 4946
+    },
+    {
+      "account": "user-003",
+      "time": 42598,
+      "cents": 1067
+    },
+    {
+      "account": "burst-2",
+      "time": 42600,
+      "cents": 26000
+    },
+    {
+      "account": "user-012",
+      "time": 42601,
+      "cents": 46407
+    },
+    {
+      "account": "user-090",
+      "time": 42609,
+      "cents": 3297
+    },
+    {
+      "account": "burst-2",
+      "time": 42615,
+      "cents": 26000
+    },
+    {
+      "account": "user-000",
+      "time": 42618,
+      "cents": 6315
+    },
+    {
+      "account": "burst-2",
+      "time": 42630,
+      "cents": 26000
+    },
+    {
+      "account": "burst-2",
+      "time": 42645,
+      "cents": 26000
+    },
+    {
+      "account": "burst-2",
+      "time": 42660,
+      "cents": 26000
+    },
+    {
+      "account": "user-092",
+      "time": 42661,
+      "cents": 8958
+    },
+    {
+      "account": "user-005",
+      "time": 42716,
+      "cents": 3336
+    },
+    {
+      "account": "user-000",
+      "time": 42727,
+      "cents": 779
+    },
+    {
+      "account": "user-040",
+      "time": 42743,
+      "cents": 7786
+    },
+    {
+      "account": "user-002",
+      "time": 42803,
+      "cents": 1522
+    },
+    {
+      "account": "user-054",
+      "time": 42820,
+      "cents": 1685
+    },
+    {
+      "account": "user-046",
+      "time": 42860,
+      "cents": 4928
+    },
+    {
+      "account": "user-048",
+      "time": 42882,
+      "cents": 1740
+    },
+    {
+      "account": "burst-3",
+      "time": 42900,
+      "cents": 26000
+    },
+    {
+      "account": "burst-3",
+      "time": 42915,
+      "cents": 26000
+    },
+    {
+      "account": "burst-3",
+      "time": 42930,
+      "cents": 26000
+    },
+    {
+      "account": "burst-3",
+      "time": 42945,
+      "cents": 26000
+    },
+    {
+      "account": "user-059",
+      "time": 42950,
+      "cents": 907
+    },
+    {
+      "account": "burst-3",
+      "time": 42960,
+      "cents": 26000
+    },
+    {
+      "account": "user-024",
+      "time": 42976,
+      "cents": 5801
+    },
+    {
+      "account": "user-017",
+      "time": 43009,
+      "cents": 1764
+    },
+    {
+      "account": "user-002",
+      "time": 43051,
+      "cents": 245
+    },
+    {
+      "account": "user-095",
+      "time": 43071,
+      "cents": 10687
+    },
+    {
+      "account": "user-009",
+      "time": 43142,
+      "cents": 5074
+    },
+    {
+      "account": "user-001",
+      "time": 43145,
+      "cents": 2947
+    },
+    {
+      "account": "user-068",
+      "time": 43194,
+      "cents": 3845
+    },
+    {
+      "account": "user-042",
+      "time": 43202,
+      "cents": 241
+    },
+    {
+      "account": "user-002",
+      "time": 43300,
+      "cents": 1522
+    },
+    {
+      "account": "user-083",
+      "time": 43342,
+      "cents": 15995
+    },
+    {
+      "account": "user-034",
+      "time": 43389,
+      "cents": 813
+    },
+    {
+      "account": "user-000",
+      "time": 43435,
+      "cents": 2416
+    },
+    {
+      "account": "user-005",
+      "time": 43491,
+      "cents": 7485
+    },
+    {
+      "account": "user-055",
+      "time": 43499,
+      "cents": 1541
+    },
+    {
+      "account": "user-018",
+      "time": 43509,
+      "cents": 21655
+    },
+    {
+      "account": "user-009",
+      "time": 43512,
+      "cents": 320
+    },
+    {
+      "account": "user-015",
+      "time": 43544,
+      "cents": 1477
+    },
+    {
+      "account": "user-071",
+      "time": 43549,
+      "cents": 28150
+    },
+    {
+      "account": "user-076",
+      "time": 43561,
+      "cents": 5242
+    },
+    {
+      "account": "user-111",
+      "time": 43571,
+      "cents": 3605
+    },
+    {
+      "account": "user-053",
+      "time": 43588,
+      "cents": 1026
+    },
+    {
+      "account": "user-008",
+      "time": 43615,
+      "cents": 1841
+    },
+    {
+      "account": "user-083",
+      "time": 43619,
+      "cents": 2282
+    },
+    {
+      "account": "user-065",
+      "time": 43623,
+      "cents": 3583
+    },
+    {
+      "account": "user-103",
+      "time": 43641,
+      "cents": 2138
+    },
+    {
+      "account": "user-000",
+      "time": 43651,
+      "cents": 12069
+    },
+    {
+      "account": "user-060",
+      "time": 43652,
+      "cents": 394
+    },
+    {
+      "account": "user-013",
+      "time": 43653,
+      "cents": 551
+    },
+    {
+      "account": "user-056",
+      "time": 43697,
+      "cents": 2978
+    },
+    {
+      "account": "user-018",
+      "time": 43698,
+      "cents": 26447
+    },
+    {
+      "account": "user-049",
+      "time": 43728,
+      "cents": 5619
+    },
+    {
+      "account": "user-012",
+      "time": 43757,
+      "cents": 944
+    },
+    {
+      "account": "user-051",
+      "time": 43802,
+      "cents": 792
+    },
+    {
+      "account": "user-025",
+      "time": 43804,
+      "cents": 401
+    },
+    {
+      "account": "user-019",
+      "time": 43845,
+      "cents": 4026
+    },
+    {
+      "account": "user-027",
+      "time": 43891,
+      "cents": 1666
+    },
+    {
+      "account": "user-027",
+      "time": 43892,
+      "cents": 3457
+    },
+    {
+      "account": "user-005",
+      "time": 44012,
+      "cents": 252
+    },
+    {
+      "account": "user-079",
+      "time": 44068,
+      "cents": 5973
+    },
+    {
+      "account": "user-042",
+      "time": 44102,
+      "cents": 2672
+    },
+    {
+      "account": "user-010",
+      "time": 44107,
+      "cents": 5038
+    },
+    {
+      "account": "user-084",
+      "time": 44131,
+      "cents": 1151
+    },
+    {
+      "account": "user-002",
+      "time": 44134,
+      "cents": 268
+    },
+    {
+      "account": "user-096",
+      "time": 44138,
+      "cents": 4068
+    },
+    {
+      "account": "user-001",
+      "time": 44172,
+      "cents": 2736
+    },
+    {
+      "account": "user-091",
+      "time": 44179,
+      "cents": 1645
+    },
+    {
+      "account": "user-024",
+      "time": 44191,
+      "cents": 12613
+    },
+    {
+      "account": "user-065",
+      "time": 44280,
+      "cents": 2819
+    },
+    {
+      "account": "user-005",
+      "time": 44371,
+      "cents": 5291
+    },
+    {
+      "account": "user-057",
+      "time": 44417,
+      "cents": 2200
+    },
+    {
+      "account": "user-087",
+      "time": 44447,
+      "cents": 1507
+    },
+    {
+      "account": "user-027",
+      "time": 44450,
+      "cents": 1396
+    },
+    {
+      "account": "user-013",
+      "time": 44454,
+      "cents": 358
+    },
+    {
+      "account": "user-088",
+      "time": 44457,
+      "cents": 21513
+    },
+    {
+      "account": "user-077",
+      "time": 44478,
+      "cents": 4773
+    },
+    {
+      "account": "user-003",
+      "time": 44536,
+      "cents": 23478
+    },
+    {
+      "account": "user-039",
+      "time": 44569,
+      "cents": 2084
+    },
+    {
+      "account": "user-070",
+      "time": 44577,
+      "cents": 1685
+    },
+    {
+      "account": "user-078",
+      "time": 44607,
+      "cents": 829
+    },
+    {
+      "account": "user-001",
+      "time": 44632,
+      "cents": 6077
+    },
+    {
+      "account": "user-032",
+      "time": 44676,
+      "cents": 3368
+    },
+    {
+      "account": "user-001",
+      "time": 44702,
+      "cents": 7746
+    },
+    {
+      "account": "user-113",
+      "time": 44711,
+      "cents": 6430
+    },
+    {
+      "account": "user-042",
+      "time": 44726,
+      "cents": 2273
+    },
+    {
+      "account": "user-004",
+      "time": 44751,
+      "cents": 1502
+    },
+    {
+      "account": "user-026",
+      "time": 44769,
+      "cents": 2085
+    },
+    {
+      "account": "user-110",
+      "time": 44788,
+      "cents": 1435
+    },
+    {
+      "account": "user-010",
+      "time": 44793,
+      "cents": 6808
+    },
+    {
+      "account": "user-001",
+      "time": 44802,
+      "cents": 1051
+    },
+    {
+      "account": "user-004",
+      "time": 44814,
+      "cents": 973
+    },
+    {
+      "account": "user-001",
+      "time": 44835,
+      "cents": 3870
+    },
+    {
+      "account": "user-065",
+      "time": 44836,
+      "cents": 2793
+    },
+    {
+      "account": "user-107",
+      "time": 44864,
+      "cents": 624
+    },
+    {
+      "account": "user-011",
+      "time": 44906,
+      "cents": 4931
+    },
+    {
+      "account": "user-076",
+      "time": 44938,
+      "cents": 8356
+    },
+    {
+      "account": "user-105",
+      "time": 44990,
+      "cents": 6588
+    },
+    {
+      "account": "user-089",
+      "time": 44999,
+      "cents": 1427
+    },
+    {
+      "account": "user-073",
+      "time": 45002,
+      "cents": 11925
+    },
+    {
+      "account": "user-016",
+      "time": 45007,
+      "cents": 9077
+    },
+    {
+      "account": "user-020",
+      "time": 45037,
+      "cents": 3890
+    },
+    {
+      "account": "user-082",
+      "time": 45042,
+      "cents": 6079
+    },
+    {
+      "account": "user-042",
+      "time": 45065,
+      "cents": 180
+    },
+    {
+      "account": "user-085",
+      "time": 45076,
+      "cents": 2034
+    },
+    {
+      "account": "user-068",
+      "time": 45099,
+      "cents": 934
+    },
+    {
+      "account": "user-031",
+      "time": 45104,
+      "cents": 2356
+    },
+    {
+      "account": "user-098",
+      "time": 45106,
+      "cents": 6349
+    },
+    {
+      "account": "user-055",
+      "time": 45138,
+      "cents": 1641
+    },
+    {
+      "account": "user-092",
+      "time": 45184,
+      "cents": 4663
+    },
+    {
+      "account": "user-016",
+      "time": 45226,
+      "cents": 401
+    },
+    {
+      "account": "user-041",
+      "time": 45241,
+      "cents": 7628
+    },
+    {
+      "account": "user-028",
+      "time": 45286,
+      "cents": 12917
+    },
+    {
+      "account": "user-098",
+      "time": 45315,
+      "cents": 2453
+    },
+    {
+      "account": "user-034",
+      "time": 45400,
+      "cents": 1033
+    },
+    {
+      "account": "user-092",
+      "time": 45435,
+      "cents": 9869
+    },
+    {
+      "account": "user-000",
+      "time": 45559,
+      "cents": 4608
+    },
+    {
+      "account": "user-010",
+      "time": 45599,
+      "cents": 444
+    },
+    {
+      "account": "user-078",
+      "time": 45608,
+      "cents": 5978
+    },
+    {
+      "account": "user-116",
+      "time": 45657,
+      "cents": 30941
+    },
+    {
+      "account": "user-016",
+      "time": 45674,
+      "cents": 140
+    },
+    {
+      "account": "user-027",
+      "time": 45711,
+      "cents": 831
+    },
+    {
+      "account": "user-052",
+      "time": 45727,
+      "cents": 2500
+    },
+    {
+      "account": "user-000",
+      "time": 45730,
+      "cents": 5151
+    },
+    {
+      "account": "user-082",
+      "time": 45734,
+      "cents": 232
+    },
+    {
+      "account": "user-098",
+      "time": 45746,
+      "cents": 15162
+    },
+    {
+      "account": "user-012",
+      "time": 45759,
+      "cents": 1727
+    },
+    {
+      "account": "user-012",
+      "time": 45767,
+      "cents": 364
+    },
+    {
+      "account": "user-018",
+      "time": 45870,
+      "cents": 3650
+    },
+    {
+      "account": "user-027",
+      "time": 45933,
+      "cents": 2503
+    },
+    {
+      "account": "user-000",
+      "time": 46008,
+      "cents": 2105
+    },
+    {
+      "account": "user-066",
+      "time": 46033,
+      "cents": 1195
+    },
+    {
+      "account": "user-017",
+      "time": 46038,
+      "cents": 3140
+    },
+    {
+      "account": "user-092",
+      "time": 46073,
+      "cents": 2515
+    },
+    {
+      "account": "user-064",
+      "time": 46089,
+      "cents": 1378
+    },
+    {
+      "account": "user-016",
+      "time": 46099,
+      "cents": 1591
+    },
+    {
+      "account": "user-112",
+      "time": 46119,
+      "cents": 5066
+    },
+    {
+      "account": "user-010",
+      "time": 46146,
+      "cents": 3140
+    },
+    {
+      "account": "user-052",
+      "time": 46149,
+      "cents": 8038
+    },
+    {
+      "account": "user-071",
+      "time": 46170,
+      "cents": 11489
+    },
+    {
+      "account": "user-014",
+      "time": 46177,
+      "cents": 9767
+    },
+    {
+      "account": "user-045",
+      "time": 46295,
+      "cents": 3407
+    },
+    {
+      "account": "user-034",
+      "time": 46358,
+      "cents": 17948
+    },
+    {
+      "account": "user-018",
+      "time": 46365,
+      "cents": 16035
+    },
+    {
+      "account": "user-090",
+      "time": 46365,
+      "cents": 572
+    },
+    {
+      "account": "user-058",
+      "time": 46401,
+      "cents": 17300
+    },
+    {
+      "account": "user-033",
+      "time": 46410,
+      "cents": 2197
+    },
+    {
+      "account": "user-078",
+      "time": 46421,
+      "cents": 1092
+    },
+    {
+      "account": "user-038",
+      "time": 46425,
+      "cents": 360
+    },
+    {
+      "account": "user-003",
+      "time": 46443,
+      "cents": 2936
+    },
+    {
+      "account": "user-074",
+      "time": 46519,
+      "cents": 38594
+    },
+    {
+      "account": "user-012",
+      "time": 46523,
+      "cents": 93742
+    },
+    {
+      "account": "user-003",
+      "time": 46534,
+      "cents": 3829
+    },
+    {
+      "account": "user-005",
+      "time": 46541,
+      "cents": 1375
+    },
+    {
+      "account": "user-029",
+      "time": 46544,
+      "cents": 9170
+    },
+    {
+      "account": "user-000",
+      "time": 46570,
+      "cents": 30055
+    },
+    {
+      "account": "user-024",
+      "time": 46574,
+      "cents": 2307
+    },
+    {
+      "account": "user-100",
+      "time": 46577,
+      "cents": 4998
+    },
+    {
+      "account": "user-002",
+      "time": 46585,
+      "cents": 2303
+    },
+    {
+      "account": "user-033",
+      "time": 46597,
+      "cents": 4148
+    },
+    {
+      "account": "user-040",
+      "time": 46612,
+      "cents": 375
+    },
+    {
+      "account": "user-007",
+      "time": 46683,
+      "cents": 3387
+    },
+    {
+      "account": "user-086",
+      "time": 46782,
+      "cents": 5130
+    },
+    {
+      "account": "user-008",
+      "time": 46821,
+      "cents": 5713
+    },
+    {
+      "account": "user-005",
+      "time": 46892,
+      "cents": 763
+    },
+    {
+      "account": "user-023",
+      "time": 46970,
+      "cents": 1174
+    },
+    {
+      "account": "user-092",
+      "time": 46978,
+      "cents": 1270
+    },
+    {
+      "account": "user-010",
+      "time": 47002,
+      "cents": 12619
+    },
+    {
+      "account": "user-029",
+      "time": 47009,
+      "cents": 1119
+    },
+    {
+      "account": "user-018",
+      "time": 47071,
+      "cents": 8454
+    },
+    {
+      "account": "user-019",
+      "time": 47121,
+      "cents": 909
+    },
+    {
+      "account": "user-003",
+      "time": 47215,
+      "cents": 17470
+    },
+    {
+      "account": "user-029",
+      "time": 47219,
+      "cents": 3830
+    },
+    {
+      "account": "user-009",
+      "time": 47260,
+      "cents": 1139
+    },
+    {
+      "account": "user-018",
+      "time": 47272,
+      "cents": 210
+    },
+    {
+      "account": "user-083",
+      "time": 47341,
+      "cents": 1618
+    },
+    {
+      "account": "user-025",
+      "time": 47386,
+      "cents": 3297
+    },
+    {
+      "account": "user-078",
+      "time": 47391,
+      "cents": 5192
+    },
+    {
+      "account": "user-014",
+      "time": 47403,
+      "cents": 1072
+    },
+    {
+      "account": "user-098",
+      "time": 47413,
+      "cents": 3479
+    },
+    {
+      "account": "user-096",
+      "time": 47430,
+      "cents": 225
+    },
+    {
+      "account": "user-109",
+      "time": 47443,
+      "cents": 3002
+    },
+    {
+      "account": "user-016",
+      "time": 47523,
+      "cents": 3292
+    },
+    {
+      "account": "user-004",
+      "time": 47577,
+      "cents": 6979
+    },
+    {
+      "account": "user-095",
+      "time": 47588,
+      "cents": 1275
+    },
+    {
+      "account": "user-019",
+      "time": 47670,
+      "cents": 26928
+    },
+    {
+      "account": "user-045",
+      "time": 47717,
+      "cents": 2417
+    },
+    {
+      "account": "user-111",
+      "time": 47737,
+      "cents": 607
+    },
+    {
+      "account": "user-038",
+      "time": 47751,
+      "cents": 1247
+    },
+    {
+      "account": "user-022",
+      "time": 47845,
+      "cents": 5570
+    },
+    {
+      "account": "user-117",
+      "time": 47864,
+      "cents": 9320
+    },
+    {
+      "account": "user-044",
+      "time": 47865,
+      "cents": 9608
+    },
+    {
+      "account": "user-050",
+      "time": 47913,
+      "cents": 5860
+    },
+    {
+      "account": "user-000",
+      "time": 47927,
+      "cents": 328
+    },
+    {
+      "account": "user-007",
+      "time": 47951,
+      "cents": 7136
+    },
+    {
+      "account": "user-017",
+      "time": 47998,
+      "cents": 630
+    },
+    {
+      "account": "user-030",
+      "time": 48000,
+      "cents": 3774
+    },
+    {
+      "account": "user-057",
+      "time": 48035,
+      "cents": 3927
+    },
+    {
+      "account": "user-000",
+      "time": 48083,
+      "cents": 1135
+    },
+    {
+      "account": "user-022",
+      "time": 48134,
+      "cents": 2381
+    },
+    {
+      "account": "user-110",
+      "time": 48176,
+      "cents": 1295
+    },
+    {
+      "account": "user-039",
+      "time": 48213,
+      "cents": 7851
+    },
+    {
+      "account": "user-110",
+      "time": 48273,
+      "cents": 1003
+    },
+    {
+      "account": "user-010",
+      "time": 48280,
+      "cents": 75801
+    },
+    {
+      "account": "user-002",
+      "time": 48345,
+      "cents": 3279
+    },
+    {
+      "account": "user-052",
+      "time": 48374,
+      "cents": 761
+    },
+    {
+      "account": "user-041",
+      "time": 48432,
+      "cents": 332
+    },
+    {
+      "account": "user-007",
+      "time": 48493,
+      "cents": 248
+    },
+    {
+      "account": "user-070",
+      "time": 48509,
+      "cents": 960
+    },
+    {
+      "account": "user-000",
+      "time": 48570,
+      "cents": 13689
+    },
+    {
+      "account": "user-003",
+      "time": 48600,
+      "cents": 725
+    },
+    {
+      "account": "user-029",
+      "time": 48601,
+      "cents": 6526
+    },
+    {
+      "account": "user-007",
+      "time": 48604,
+      "cents": 456
+    },
+    {
+      "account": "user-032",
+      "time": 48622,
+      "cents": 192
+    },
+    {
+      "account": "user-018",
+      "time": 48695,
+      "cents": 927
+    },
+    {
+      "account": "user-000",
+      "time": 48718,
+      "cents": 1488
+    },
+    {
+      "account": "user-093",
+      "time": 48737,
+      "cents": 10363
+    },
+    {
+      "account": "user-040",
+      "time": 48796,
+      "cents": 3528
+    },
+    {
+      "account": "user-025",
+      "time": 48799,
+      "cents": 13074
+    },
+    {
+      "account": "user-024",
+      "time": 48888,
+      "cents": 5988
+    },
+    {
+      "account": "user-029",
+      "time": 49007,
+      "cents": 922
+    },
+    {
+      "account": "user-032",
+      "time": 49018,
+      "cents": 1326
+    },
+    {
+      "account": "user-010",
+      "time": 49066,
+      "cents": 146
+    },
+    {
+      "account": "user-043",
+      "time": 49230,
+      "cents": 200
+    },
+    {
+      "account": "user-073",
+      "time": 49346,
+      "cents": 7533
+    },
+    {
+      "account": "user-116",
+      "time": 49403,
+      "cents": 6144
+    },
+    {
+      "account": "user-051",
+      "time": 49525,
+      "cents": 2528
+    },
+    {
+      "account": "user-068",
+      "time": 49671,
+      "cents": 286
+    },
+    {
+      "account": "user-000",
+      "time": 49716,
+      "cents": 3733
+    },
+    {
+      "account": "user-052",
+      "time": 49801,
+      "cents": 8995
+    },
+    {
+      "account": "user-060",
+      "time": 49812,
+      "cents": 3194
+    },
+    {
+      "account": "user-092",
+      "time": 49823,
+      "cents": 3734
+    },
+    {
+      "account": "user-052",
+      "time": 49869,
+      "cents": 2906
+    },
+    {
+      "account": "user-098",
+      "time": 49869,
+      "cents": 132
+    },
+    {
+      "account": "user-077",
+      "time": 49902,
+      "cents": 5890
+    },
+    {
+      "account": "user-089",
+      "time": 49918,
+      "cents": 202
+    },
+    {
+      "account": "user-032",
+      "time": 49933,
+      "cents": 452
+    },
+    {
+      "account": "user-007",
+      "time": 50001,
+      "cents": 11281
+    },
+    {
+      "account": "user-070",
+      "time": 50033,
+      "cents": 1515
+    },
+    {
+      "account": "user-062",
+      "time": 50060,
+      "cents": 20828
+    },
+    {
+      "account": "user-069",
+      "time": 50155,
+      "cents": 3906
+    },
+    {
+      "account": "user-041",
+      "time": 50332,
+      "cents": 3474
+    },
+    {
+      "account": "user-014",
+      "time": 50369,
+      "cents": 2522
+    },
+    {
+      "account": "user-005",
+      "time": 50440,
+      "cents": 834
+    },
+    {
+      "account": "user-062",
+      "time": 50483,
+      "cents": 2748
+    },
+    {
+      "account": "user-000",
+      "time": 50522,
+      "cents": 10916
+    },
+    {
+      "account": "user-084",
+      "time": 50564,
+      "cents": 3117
+    },
+    {
+      "account": "user-001",
+      "time": 50989,
+      "cents": 2771
+    },
+    {
+      "account": "user-037",
+      "time": 51047,
+      "cents": 1122
+    },
+    {
+      "account": "user-058",
+      "time": 51078,
+      "cents": 681
+    },
+    {
+      "account": "user-001",
+      "time": 51081,
+      "cents": 625
+    },
+    {
+      "account": "user-035",
+      "time": 51149,
+      "cents": 14145
+    },
+    {
+      "account": "user-092",
+      "time": 51323,
+      "cents": 1019
+    },
+    {
+      "account": "user-065",
+      "time": 51474,
+      "cents": 2810
+    },
+    {
+      "account": "user-023",
+      "time": 51558,
+      "cents": 3534
+    },
+    {
+      "account": "user-015",
+      "time": 51809,
+      "cents": 9438
+    },
+    {
+      "account": "user-036",
+      "time": 51833,
+      "cents": 5015
+    },
+    {
+      "account": "user-071",
+      "time": 51912,
+      "cents": 5994
+    },
+    {
+      "account": "user-106",
+      "time": 51946,
+      "cents": 15050
+    },
+    {
+      "account": "user-066",
+      "time": 52021,
+      "cents": 1674
+    },
+    {
+      "account": "user-046",
+      "time": 52122,
+      "cents": 13530
+    },
+    {
+      "account": "user-033",
+      "time": 52142,
+      "cents": 11786
+    },
+    {
+      "account": "user-110",
+      "time": 52237,
+      "cents": 37201
+    },
+    {
+      "account": "user-049",
+      "time": 52808,
+      "cents": 7914
+    },
+    {
+      "account": "user-011",
+      "time": 53093,
+      "cents": 1659
+    },
+    {
+      "account": "user-072",
+      "time": 53187,
+      "cents": 42554
+    },
+    {
+      "account": "user-027",
+      "time": 53540,
+      "cents": 688
+    },
+    {
+      "account": "user-070",
+      "time": 53569,
+      "cents": 5345
+    },
+    {
+      "account": "user-007",
+      "time": 54006,
+      "cents": 1517
+    },
+    {
+      "account": "user-002",
+      "time": 54674,
+      "cents": 7696
+    },
+    {
+      "account": "user-119",
+      "time": 54811,
+      "cents": 1279
+    },
+    {
+      "account": "user-079",
+      "time": 55630,
+      "cents": 1980
+    },
+    {
+      "account": "user-094",
+      "time": 55835,
+      "cents": 6465
+    },
+    {
+      "account": "user-039",
+      "time": 56198,
+      "cents": 3672
+    },
+    {
+      "account": "user-033",
+      "time": 56326,
+      "cents": 4024
+    },
+    {
+      "account": "user-105",
+      "time": 56373,
+      "cents": 15246
+    },
+    {
+      "account": "user-001",
+      "time": 56449,
+      "cents": 2781
+    },
+    {
+      "account": "user-110",
+      "time": 56488,
+      "cents": 2241
+    },
+    {
+      "account": "user-002",
+      "time": 56685,
+      "cents": 9561
+    },
+    {
+      "account": "user-099",
+      "time": 56728,
+      "cents": 33034
+    },
+    {
+      "account": "user-006",
+      "time": 56764,
+      "cents": 20916
+    },
+    {
+      "account": "user-029",
+      "time": 57816,
+      "cents": 1229
+    },
+    {
+      "account": "user-069",
+      "time": 58426,
+      "cents": 9656
+    },
+    {
+      "account": "user-108",
+      "time": 58966,
+      "cents": 1774
+    },
+    {
+      "account": "user-011",
+      "time": 59341,
+      "cents": 940
+    },
+    {
+      "account": "user-073",
+      "time": 59387,
+      "cents": 4396
+    },
+    {
+      "account": "user-033",
+      "time": 59505,
+      "cents": 18419
+    },
+    {
+      "account": "user-028",
+      "time": 59557,
+      "cents": 2817
+    },
+    {
+      "account": "user-095",
+      "time": 60041,
+      "cents": 630
+    },
+    {
+      "account": "user-073",
+      "time": 60093,
+      "cents": 99
+    },
+    {
+      "account": "user-005",
+      "time": 60131,
+      "cents": 1845
+    },
+    {
+      "account": "user-023",
+      "time": 60227,
+      "cents": 16073
+    },
+    {
+      "account": "user-079",
+      "time": 60356,
+      "cents": 2002
+    },
+    {
+      "account": "user-040",
+      "time": 60492,
+      "cents": 753
+    },
+    {
+      "account": "user-090",
+      "time": 60549,
+      "cents": 6803
+    },
+    {
+      "account": "user-036",
+      "time": 60563,
+      "cents": 9198
+    },
+    {
+      "account": "user-102",
+      "time": 60649,
+      "cents": 5932
+    },
+    {
+      "account": "user-050",
+      "time": 60701,
+      "cents": 3070
+    },
+    {
+      "account": "user-056",
+      "time": 60817,
+      "cents": 13263
+    },
+    {
+      "account": "user-017",
+      "time": 60845,
+      "cents": 206
+    },
+    {
+      "account": "user-072",
+      "time": 60913,
+      "cents": 946
+    },
+    {
+      "account": "user-071",
+      "time": 60989,
+      "cents": 650
+    },
+    {
+      "account": "user-009",
+      "time": 61001,
+      "cents": 313
+    },
+    {
+      "account": "user-013",
+      "time": 61035,
+      "cents": 1526
+    },
+    {
+      "account": "user-007",
+      "time": 61042,
+      "cents": 1432
+    },
+    {
+      "account": "user-006",
+      "time": 61195,
+      "cents": 6851
+    },
+    {
+      "account": "user-019",
+      "time": 61226,
+      "cents": 1347
+    },
+    {
+      "account": "user-055",
+      "time": 61650,
+      "cents": 2614
+    },
+    {
+      "account": "user-078",
+      "time": 61698,
+      "cents": 3737
+    },
+    {
+      "account": "user-034",
+      "time": 61788,
+      "cents": 478
+    },
+    {
+      "account": "user-084",
+      "time": 61794,
+      "cents": 4581
+    },
+    {
+      "account": "user-003",
+      "time": 61911,
+      "cents": 2481
+    },
+    {
+      "account": "user-113",
+      "time": 61942,
+      "cents": 10992
+    },
+    {
+      "account": "user-020",
+      "time": 61945,
+      "cents": 2931
+    },
+    {
+      "account": "user-009",
+      "time": 62007,
+      "cents": 2645
+    },
+    {
+      "account": "user-023",
+      "time": 62151,
+      "cents": 6778
+    },
+    {
+      "account": "user-040",
+      "time": 62224,
+      "cents": 8459
+    },
+    {
+      "account": "user-112",
+      "time": 62226,
+      "cents": 2564
+    },
+    {
+      "account": "user-081",
+      "time": 62239,
+      "cents": 1495
+    },
+    {
+      "account": "user-000",
+      "time": 62285,
+      "cents": 6594
+    },
+    {
+      "account": "user-108",
+      "time": 62577,
+      "cents": 4584
+    },
+    {
+      "account": "user-079",
+      "time": 62728,
+      "cents": 809
+    },
+    {
+      "account": "user-119",
+      "time": 62786,
+      "cents": 2783
+    },
+    {
+      "account": "user-095",
+      "time": 62810,
+      "cents": 11549
+    },
+    {
+      "account": "user-099",
+      "time": 62838,
+      "cents": 1112
+    },
+    {
+      "account": "user-088",
+      "time": 62838,
+      "cents": 2935
+    },
+    {
+      "account": "user-092",
+      "time": 62879,
+      "cents": 9353
+    },
+    {
+      "account": "user-083",
+      "time": 62883,
+      "cents": 4431
+    },
+    {
+      "account": "user-023",
+      "time": 62886,
+      "cents": 998
+    },
+    {
+      "account": "user-000",
+      "time": 62891,
+      "cents": 3529
+    },
+    {
+      "account": "user-094",
+      "time": 62921,
+      "cents": 639
+    },
+    {
+      "account": "user-030",
+      "time": 62931,
+      "cents": 1743
+    },
+    {
+      "account": "user-008",
+      "time": 62964,
+      "cents": 1261
+    },
+    {
+      "account": "user-051",
+      "time": 62988,
+      "cents": 427
+    },
+    {
+      "account": "user-003",
+      "time": 63006,
+      "cents": 1638
+    },
+    {
+      "account": "user-014",
+      "time": 63039,
+      "cents": 301
+    },
+    {
+      "account": "user-053",
+      "time": 63090,
+      "cents": 5110
+    },
+    {
+      "account": "user-076",
+      "time": 63110,
+      "cents": 7538
+    },
+    {
+      "account": "user-061",
+      "time": 63236,
+      "cents": 3728
+    },
+    {
+      "account": "user-102",
+      "time": 63264,
+      "cents": 456
+    },
+    {
+      "account": "user-010",
+      "time": 63305,
+      "cents": 7295
+    },
+    {
+      "account": "user-083",
+      "time": 63320,
+      "cents": 3937
+    },
+    {
+      "account": "user-102",
+      "time": 63395,
+      "cents": 2844
+    },
+    {
+      "account": "user-094",
+      "time": 63458,
+      "cents": 5495
+    },
+    {
+      "account": "user-092",
+      "time": 63487,
+      "cents": 7852
+    },
+    {
+      "account": "user-044",
+      "time": 63492,
+      "cents": 1375
+    },
+    {
+      "account": "user-072",
+      "time": 63563,
+      "cents": 1238
+    },
+    {
+      "account": "user-031",
+      "time": 63629,
+      "cents": 7888
+    },
+    {
+      "account": "user-022",
+      "time": 63640,
+      "cents": 1808
+    },
+    {
+      "account": "user-040",
+      "time": 63650,
+      "cents": 2847
+    },
+    {
+      "account": "user-043",
+      "time": 63671,
+      "cents": 790
+    },
+    {
+      "account": "user-043",
+      "time": 63741,
+      "cents": 10821
+    },
+    {
+      "account": "user-047",
+      "time": 63762,
+      "cents": 3389
+    },
+    {
+      "account": "user-090",
+      "time": 63769,
+      "cents": 3142
+    },
+    {
+      "account": "user-001",
+      "time": 63835,
+      "cents": 3089
+    },
+    {
+      "account": "user-005",
+      "time": 63892,
+      "cents": 3421
+    },
+    {
+      "account": "user-088",
+      "time": 63925,
+      "cents": 4080
+    },
+    {
+      "account": "user-060",
+      "time": 63937,
+      "cents": 1156
+    },
+    {
+      "account": "user-003",
+      "time": 63961,
+      "cents": 13940
+    },
+    {
+      "account": "user-033",
+      "time": 64059,
+      "cents": 3483
+    },
+    {
+      "account": "user-023",
+      "time": 64061,
+      "cents": 1135
+    },
+    {
+      "account": "user-004",
+      "time": 64203,
+      "cents": 742
+    },
+    {
+      "account": "user-022",
+      "time": 64259,
+      "cents": 1191
+    },
+    {
+      "account": "user-012",
+      "time": 64300,
+      "cents": 807
+    },
+    {
+      "account": "user-114",
+      "time": 64353,
+      "cents": 773
+    },
+    {
+      "account": "user-043",
+      "time": 64361,
+      "cents": 48643
+    },
+    {
+      "account": "user-058",
+      "time": 64382,
+      "cents": 660
+    },
+    {
+      "account": "user-088",
+      "time": 64396,
+      "cents": 4792
+    },
+    {
+      "account": "user-008",
+      "time": 64417,
+      "cents": 9363
+    },
+    {
+      "account": "user-069",
+      "time": 64422,
+      "cents": 8222
+    },
+    {
+      "account": "user-034",
+      "time": 64489,
+      "cents": 1932
+    },
+    {
+      "account": "user-017",
+      "time": 64527,
+      "cents": 2366
+    },
+    {
+      "account": "user-058",
+      "time": 64549,
+      "cents": 5264
+    },
+    {
+      "account": "user-039",
+      "time": 64553,
+      "cents": 5916
+    },
+    {
+      "account": "user-081",
+      "time": 64554,
+      "cents": 1636
+    },
+    {
+      "account": "user-024",
+      "time": 64561,
+      "cents": 21141
+    },
+    {
+      "account": "user-025",
+      "time": 64607,
+      "cents": 14854
+    },
+    {
+      "account": "user-059",
+      "time": 64615,
+      "cents": 842
+    },
+    {
+      "account": "user-023",
+      "time": 64633,
+      "cents": 287
+    },
+    {
+      "account": "user-028",
+      "time": 64671,
+      "cents": 862
+    },
+    {
+      "account": "user-082",
+      "time": 64687,
+      "cents": 5636
+    },
+    {
+      "account": "user-105",
+      "time": 64700,
+      "cents": 560
+    },
+    {
+      "account": "user-102",
+      "time": 64751,
+      "cents": 2043
+    },
+    {
+      "account": "user-031",
+      "time": 64787,
+      "cents": 4561
+    },
+    {
+      "account": "user-061",
+      "time": 64812,
+      "cents": 5411
+    },
+    {
+      "account": "user-070",
+      "time": 64823,
+      "cents": 1295
+    },
+    {
+      "account": "user-001",
+      "time": 64824,
+      "cents": 15152
+    },
+    {
+      "account": "user-002",
+      "time": 64886,
+      "cents": 3871
+    },
+    {
+      "account": "user-046",
+      "time": 64982,
+      "cents": 485
+    },
+    {
+      "account": "user-030",
+      "time": 65017,
+      "cents": 1937
+    },
+    {
+      "account": "user-043",
+      "time": 65025,
+      "cents": 6958
+    },
+    {
+      "account": "user-112",
+      "time": 65039,
+      "cents": 1225
+    },
+    {
+      "account": "user-041",
+      "time": 65050,
+      "cents": 22549
+    },
+    {
+      "account": "user-048",
+      "time": 65097,
+      "cents": 2852
+    },
+    {
+      "account": "user-027",
+      "time": 65109,
+      "cents": 22559
+    },
+    {
+      "account": "user-085",
+      "time": 65117,
+      "cents": 475
+    },
+    {
+      "account": "user-113",
+      "time": 65139,
+      "cents": 2346
+    },
+    {
+      "account": "user-001",
+      "time": 65166,
+      "cents": 36855
+    },
+    {
+      "account": "user-063",
+      "time": 65170,
+      "cents": 2714
+    },
+    {
+      "account": "user-005",
+      "time": 65175,
+      "cents": 4039
+    },
+    {
+      "account": "user-005",
+      "time": 65177,
+      "cents": 5178
+    },
+    {
+      "account": "user-004",
+      "time": 65185,
+      "cents": 4191
+    },
+    {
+      "account": "user-022",
+      "time": 65196,
+      "cents": 1530
+    },
+    {
+      "account": "user-117",
+      "time": 65213,
+      "cents": 5950
+    },
+    {
+      "account": "user-086",
+      "time": 65227,
+      "cents": 1344
+    },
+    {
+      "account": "user-113",
+      "time": 65230,
+      "cents": 1100
+    },
+    {
+      "account": "user-017",
+      "time": 65242,
+      "cents": 719
+    },
+    {
+      "account": "user-000",
+      "time": 65298,
+      "cents": 17607
+    },
+    {
+      "account": "user-010",
+      "time": 65370,
+      "cents": 7264
+    },
+    {
+      "account": "user-054",
+      "time": 65380,
+      "cents": 3946
+    },
+    {
+      "account": "user-068",
+      "time": 65411,
+      "cents": 2015
+    },
+    {
+      "account": "user-016",
+      "time": 65414,
+      "cents": 36559
+    },
+    {
+      "account": "user-094",
+      "time": 65481,
+      "cents": 4052
+    },
+    {
+      "account": "user-087",
+      "time": 65489,
+      "cents": 1618
+    },
+    {
+      "account": "user-052",
+      "time": 65497,
+      "cents": 1698
+    },
+    {
+      "account": "user-041",
+      "time": 65529,
+      "cents": 2114
+    },
+    {
+      "account": "user-027",
+      "time": 65572,
+      "cents": 4717
+    },
+    {
+      "account": "user-022",
+      "time": 65604,
+      "cents": 965
+    },
+    {
+      "account": "user-040",
+      "time": 65631,
+      "cents": 16259
+    },
+    {
+      "account": "user-100",
+      "time": 65650,
+      "cents": 2270
+    },
+    {
+      "account": "user-028",
+      "time": 65669,
+      "cents": 1348
+    },
+    {
+      "account": "user-002",
+      "time": 65710,
+      "cents": 1668
+    },
+    {
+      "account": "user-018",
+      "time": 65770,
+      "cents": 16064
+    },
+    {
+      "account": "user-064",
+      "time": 65775,
+      "cents": 4671
+    },
+    {
+      "account": "user-026",
+      "time": 65775,
+      "cents": 15056
+    },
+    {
+      "account": "user-108",
+      "time": 65890,
+      "cents": 2131
+    },
+    {
+      "account": "user-000",
+      "time": 65934,
+      "cents": 7997
+    },
+    {
+      "account": "user-078",
+      "time": 66075,
+      "cents": 1907
+    },
+    {
+      "account": "user-003",
+      "time": 66160,
+      "cents": 678
+    },
+    {
+      "account": "user-089",
+      "time": 66178,
+      "cents": 3512
+    },
+    {
+      "account": "user-068",
+      "time": 66198,
+      "cents": 2538
+    },
+    {
+      "account": "user-030",
+      "time": 66316,
+      "cents": 10377
+    },
+    {
+      "account": "user-116",
+      "time": 66318,
+      "cents": 3529
+    },
+    {
+      "account": "user-000",
+      "time": 66406,
+      "cents": 577
+    },
+    {
+      "account": "user-000",
+      "time": 66410,
+      "cents": 6170
+    },
+    {
+      "account": "user-110",
+      "time": 66434,
+      "cents": 11883
+    },
+    {
+      "account": "user-043",
+      "time": 66455,
+      "cents": 15311
+    },
+    {
+      "account": "user-108",
+      "time": 66473,
+      "cents": 14413
+    },
+    {
+      "account": "user-030",
+      "time": 66484,
+      "cents": 3744
+    },
+    {
+      "account": "user-013",
+      "time": 66488,
+      "cents": 785
+    },
+    {
+      "account": "user-048",
+      "time": 66492,
+      "cents": 1559
+    },
+    {
+      "account": "user-099",
+      "time": 66509,
+      "cents": 639
+    },
+    {
+      "account": "user-054",
+      "time": 66510,
+      "cents": 670
+    },
+    {
+      "account": "user-097",
+      "time": 66524,
+      "cents": 13835
+    },
+    {
+      "account": "user-117",
+      "time": 66536,
+      "cents": 1406
+    },
+    {
+      "account": "user-030",
+      "time": 66546,
+      "cents": 5017
+    },
+    {
+      "account": "user-022",
+      "time": 66596,
+      "cents": 6664
+    },
+    {
+      "account": "user-101",
+      "time": 66642,
+      "cents": 9487
+    },
+    {
+      "account": "user-025",
+      "time": 66650,
+      "cents": 28499
+    },
+    {
+      "account": "user-116",
+      "time": 66668,
+      "cents": 33562
+    },
+    {
+      "account": "user-008",
+      "time": 66677,
+      "cents": 79310
+    },
+    {
+      "account": "user-003",
+      "time": 66714,
+      "cents": 4059
+    },
+    {
+      "account": "user-066",
+      "time": 66761,
+      "cents": 819
+    },
+    {
+      "account": "user-032",
+      "time": 66762,
+      "cents": 2727
+    },
+    {
+      "account": "user-072",
+      "time": 66771,
+      "cents": 15573
+    },
+    {
+      "account": "user-013",
+      "time": 66788,
+      "cents": 6414
+    },
+    {
+      "account": "user-030",
+      "time": 66806,
+      "cents": 577
+    },
+    {
+      "account": "user-008",
+      "time": 66855,
+      "cents": 1936
+    },
+    {
+      "account": "user-000",
+      "time": 66857,
+      "cents": 815
+    },
+    {
+      "account": "user-117",
+      "time": 66873,
+      "cents": 15641
+    },
+    {
+      "account": "user-065",
+      "time": 66959,
+      "cents": 1154
+    },
+    {
+      "account": "user-099",
+      "time": 66964,
+      "cents": 12510
+    },
+    {
+      "account": "user-104",
+      "time": 66965,
+      "cents": 3345
+    },
+    {
+      "account": "user-003",
+      "time": 67028,
+      "cents": 3901
+    },
+    {
+      "account": "user-109",
+      "time": 67052,
+      "cents": 1887
+    },
+    {
+      "account": "user-018",
+      "time": 67073,
+      "cents": 10098
+    },
+    {
+      "account": "user-016",
+      "time": 67081,
+      "cents": 3972
+    },
+    {
+      "account": "user-005",
+      "time": 67121,
+      "cents": 1203
+    },
+    {
+      "account": "user-080",
+      "time": 67173,
+      "cents": 3331
+    },
+    {
+      "account": "user-006",
+      "time": 67209,
+      "cents": 2440
+    },
+    {
+      "account": "user-000",
+      "time": 67242,
+      "cents": 2126
+    },
+    {
+      "account": "user-113",
+      "time": 67247,
+      "cents": 2594
+    },
+    {
+      "account": "user-036",
+      "time": 67260,
+      "cents": 1730
+    },
+    {
+      "account": "user-119",
+      "time": 67265,
+      "cents": 5045
+    },
+    {
+      "account": "user-087",
+      "time": 67319,
+      "cents": 3064
+    },
+    {
+      "account": "user-033",
+      "time": 67384,
+      "cents": 9328
+    },
+    {
+      "account": "user-000",
+      "time": 67469,
+      "cents": 1754
+    },
+    {
+      "account": "user-050",
+      "time": 67472,
+      "cents": 3722
+    },
+    {
+      "account": "user-001",
+      "time": 67508,
+      "cents": 2796
+    },
+    {
+      "account": "user-011",
+      "time": 67511,
+      "cents": 3577
+    },
+    {
+      "account": "user-049",
+      "time": 67522,
+      "cents": 1793
+    },
+    {
+      "account": "user-006",
+      "time": 67524,
+      "cents": 1254
+    },
+    {
+      "account": "user-063",
+      "time": 67591,
+      "cents": 3610
+    },
+    {
+      "account": "user-086",
+      "time": 67594,
+      "cents": 9414
+    },
+    {
+      "account": "user-086",
+      "time": 67648,
+      "cents": 8866
+    },
+    {
+      "account": "user-072",
+      "time": 67704,
+      "cents": 11920
+    },
+    {
+      "account": "user-001",
+      "time": 67711,
+      "cents": 7826
+    },
+    {
+      "account": "user-107",
+      "time": 67749,
+      "cents": 381
+    },
+    {
+      "account": "user-026",
+      "time": 67812,
+      "cents": 1306
+    },
+    {
+      "account": "user-004",
+      "time": 67840,
+      "cents": 3619
+    },
+    {
+      "account": "user-026",
+      "time": 67842,
+      "cents": 1179
+    },
+    {
+      "account": "user-059",
+      "time": 67869,
+      "cents": 8722
+    },
+    {
+      "account": "user-024",
+      "time": 67875,
+      "cents": 1946
+    },
+    {
+      "account": "user-004",
+      "time": 67921,
+      "cents": 1496
+    },
+    {
+      "account": "user-095",
+      "time": 67974,
+      "cents": 3608
+    },
+    {
+      "account": "user-040",
+      "time": 67993,
+      "cents": 3592
+    },
+    {
+      "account": "user-008",
+      "time": 68157,
+      "cents": 8647
+    },
+    {
+      "account": "user-006",
+      "time": 68275,
+      "cents": 2018
+    },
+    {
+      "account": "user-118",
+      "time": 68296,
+      "cents": 3366
+    },
+    {
+      "account": "user-011",
+      "time": 68302,
+      "cents": 3201
+    },
+    {
+      "account": "user-033",
+      "time": 68323,
+      "cents": 1133
+    },
+    {
+      "account": "user-053",
+      "time": 68335,
+      "cents": 5195
+    },
+    {
+      "account": "user-007",
+      "time": 68380,
+      "cents": 4726
+    },
+    {
+      "account": "user-082",
+      "time": 68380,
+      "cents": 947
+    },
+    {
+      "account": "user-008",
+      "time": 68430,
+      "cents": 13946
+    },
+    {
+      "account": "user-003",
+      "time": 68438,
+      "cents": 6346
+    },
+    {
+      "account": "user-010",
+      "time": 68526,
+      "cents": 21439
+    },
+    {
+      "account": "user-011",
+      "time": 68541,
+      "cents": 445
+    },
+    {
+      "account": "user-039",
+      "time": 68559,
+      "cents": 667
+    },
+    {
+      "account": "user-024",
+      "time": 68560,
+      "cents": 22797
+    },
+    {
+      "account": "user-004",
+      "time": 68596,
+      "cents": 2954
+    },
+    {
+      "account": "user-020",
+      "time": 68652,
+      "cents": 1852
+    },
+    {
+      "account": "user-027",
+      "time": 68692,
+      "cents": 238
+    },
+    {
+      "account": "user-035",
+      "time": 68710,
+      "cents": 7033
+    },
+    {
+      "account": "user-061",
+      "time": 68727,
+      "cents": 2495
+    },
+    {
+      "account": "user-070",
+      "time": 68752,
+      "cents": 5518
+    },
+    {
+      "account": "user-094",
+      "time": 68792,
+      "cents": 42092
+    },
+    {
+      "account": "user-068",
+      "time": 68797,
+      "cents": 1848
+    },
+    {
+      "account": "user-027",
+      "time": 68798,
+      "cents": 3541
+    },
+    {
+      "account": "user-088",
+      "time": 68798,
+      "cents": 15004
+    },
+    {
+      "account": "user-096",
+      "time": 68826,
+      "cents": 4455
+    },
+    {
+      "account": "user-054",
+      "time": 68837,
+      "cents": 1758
+    },
+    {
+      "account": "user-100",
+      "time": 68873,
+      "cents": 816
+    },
+    {
+      "account": "user-000",
+      "time": 68907,
+      "cents": 1142
+    },
+    {
+      "account": "user-029",
+      "time": 68943,
+      "cents": 42897
+    },
+    {
+      "account": "user-104",
+      "time": 68978,
+      "cents": 386
+    },
+    {
+      "account": "user-016",
+      "time": 69002,
+      "cents": 2797
+    },
+    {
+      "account": "user-004",
+      "time": 69068,
+      "cents": 1860
+    },
+    {
+      "account": "user-004",
+      "time": 69086,
+      "cents": 726
+    },
+    {
+      "account": "user-096",
+      "time": 69093,
+      "cents": 3777
+    },
+    {
+      "account": "user-031",
+      "time": 69109,
+      "cents": 8473
+    },
+    {
+      "account": "user-008",
+      "time": 69121,
+      "cents": 3239
+    },
+    {
+      "account": "user-062",
+      "time": 69125,
+      "cents": 4351
+    },
+    {
+      "account": "user-106",
+      "time": 69151,
+      "cents": 4664
+    },
+    {
+      "account": "user-000",
+      "time": 69166,
+      "cents": 2940
+    },
+    {
+      "account": "user-052",
+      "time": 69198,
+      "cents": 3802
+    },
+    {
+      "account": "user-006",
+      "time": 69255,
+      "cents": 657
+    },
+    {
+      "account": "user-003",
+      "time": 69259,
+      "cents": 4075
+    },
+    {
+      "account": "user-081",
+      "time": 69285,
+      "cents": 3177
+    },
+    {
+      "account": "user-029",
+      "time": 69338,
+      "cents": 982
+    },
+    {
+      "account": "user-112",
+      "time": 69364,
+      "cents": 338
+    },
+    {
+      "account": "user-067",
+      "time": 69384,
+      "cents": 22546
+    },
+    {
+      "account": "user-060",
+      "time": 69407,
+      "cents": 4284
+    },
+    {
+      "account": "user-002",
+      "time": 69502,
+      "cents": 2354
+    },
+    {
+      "account": "user-110",
+      "time": 69527,
+      "cents": 21886
+    },
+    {
+      "account": "user-039",
+      "time": 69549,
+      "cents": 15433
+    },
+    {
+      "account": "user-044",
+      "time": 69551,
+      "cents": 21648
+    },
+    {
+      "account": "user-051",
+      "time": 69556,
+      "cents": 21963
+    },
+    {
+      "account": "user-010",
+      "time": 69570,
+      "cents": 6131
+    },
+    {
+      "account": "user-004",
+      "time": 69579,
+      "cents": 3167
+    },
+    {
+      "account": "user-063",
+      "time": 69595,
+      "cents": 740
+    },
+    {
+      "account": "user-094",
+      "time": 69602,
+      "cents": 13295
+    },
+    {
+      "account": "user-009",
+      "time": 69622,
+      "cents": 395
+    },
+    {
+      "account": "user-007",
+      "time": 69629,
+      "cents": 291
+    },
+    {
+      "account": "user-048",
+      "time": 69635,
+      "cents": 2312
+    },
+    {
+      "account": "user-000",
+      "time": 69657,
+      "cents": 1380
+    },
+    {
+      "account": "user-110",
+      "time": 69676,
+      "cents": 719
+    },
+    {
+      "account": "user-042",
+      "time": 69696,
+      "cents": 3844
+    },
+    {
+      "account": "user-032",
+      "time": 69740,
+      "cents": 494
+    },
+    {
+      "account": "user-021",
+      "time": 69742,
+      "cents": 2279
+    },
+    {
+      "account": "user-055",
+      "time": 69760,
+      "cents": 392
+    },
+    {
+      "account": "user-008",
+      "time": 69762,
+      "cents": 1155
+    },
+    {
+      "account": "user-047",
+      "time": 69792,
+      "cents": 4794
+    },
+    {
+      "account": "user-020",
+      "time": 69830,
+      "cents": 1260
+    },
+    {
+      "account": "user-037",
+      "time": 69883,
+      "cents": 887
+    },
+    {
+      "account": "user-054",
+      "time": 69885,
+      "cents": 1331
+    },
+    {
+      "account": "user-063",
+      "time": 69886,
+      "cents": 103
+    },
+    {
+      "account": "user-078",
+      "time": 70003,
+      "cents": 299
+    },
+    {
+      "account": "user-002",
+      "time": 70003,
+      "cents": 4971
+    },
+    {
+      "account": "user-046",
+      "time": 70057,
+      "cents": 7237
+    },
+    {
+      "account": "user-014",
+      "time": 70072,
+      "cents": 4016
+    },
+    {
+      "account": "user-012",
+      "time": 70082,
+      "cents": 2152
+    },
+    {
+      "account": "user-060",
+      "time": 70089,
+      "cents": 609
+    },
+    {
+      "account": "user-090",
+      "time": 70094,
+      "cents": 2783
+    },
+    {
+      "account": "user-066",
+      "time": 70115,
+      "cents": 37350
+    },
+    {
+      "account": "user-043",
+      "time": 70117,
+      "cents": 1835
+    },
+    {
+      "account": "user-096",
+      "time": 70141,
+      "cents": 6773
+    },
+    {
+      "account": "user-080",
+      "time": 70148,
+      "cents": 1944
+    },
+    {
+      "account": "user-004",
+      "time": 70189,
+      "cents": 5350
+    },
+    {
+      "account": "user-007",
+      "time": 70219,
+      "cents": 1760
+    },
+    {
+      "account": "user-061",
+      "time": 70250,
+      "cents": 1915
+    },
+    {
+      "account": "user-046",
+      "time": 70275,
+      "cents": 3475
+    },
+    {
+      "account": "user-008",
+      "time": 70321,
+      "cents": 799
+    },
+    {
+      "account": "user-026",
+      "time": 70328,
+      "cents": 3965
+    },
+    {
+      "account": "user-012",
+      "time": 70353,
+      "cents": 3442
+    },
+    {
+      "account": "user-089",
+      "time": 70372,
+      "cents": 7852
+    },
+    {
+      "account": "user-037",
+      "time": 70422,
+      "cents": 30480
+    },
+    {
+      "account": "user-017",
+      "time": 70427,
+      "cents": 1763
+    },
+    {
+      "account": "user-081",
+      "time": 70435,
+      "cents": 9562
+    },
+    {
+      "account": "user-001",
+      "time": 70456,
+      "cents": 3777
+    },
+    {
+      "account": "user-014",
+      "time": 70500,
+      "cents": 1349
+    },
+    {
+      "account": "user-000",
+      "time": 70509,
+      "cents": 1559
+    },
+    {
+      "account": "user-083",
+      "time": 70541,
+      "cents": 943
+    },
+    {
+      "account": "user-050",
+      "time": 70549,
+      "cents": 4017
+    },
+    {
+      "account": "user-008",
+      "time": 70590,
+      "cents": 3117
+    },
+    {
+      "account": "user-091",
+      "time": 70635,
+      "cents": 588
+    },
+    {
+      "account": "user-041",
+      "time": 70655,
+      "cents": 1069
+    },
+    {
+      "account": "user-000",
+      "time": 70669,
+      "cents": 4910
+    },
+    {
+      "account": "user-006",
+      "time": 70671,
+      "cents": 889
+    },
+    {
+      "account": "user-089",
+      "time": 70681,
+      "cents": 193
+    },
+    {
+      "account": "user-016",
+      "time": 70684,
+      "cents": 2953
+    },
+    {
+      "account": "user-093",
+      "time": 70687,
+      "cents": 2082
+    },
+    {
+      "account": "user-051",
+      "time": 70740,
+      "cents": 18728
+    },
+    {
+      "account": "user-034",
+      "time": 70759,
+      "cents": 1735
+    },
+    {
+      "account": "user-003",
+      "time": 70820,
+      "cents": 3219
+    },
+    {
+      "account": "user-100",
+      "time": 70831,
+      "cents": 1737
+    },
+    {
+      "account": "user-005",
+      "time": 70838,
+      "cents": 7131
+    },
+    {
+      "account": "user-064",
+      "time": 70851,
+      "cents": 24617
+    },
+    {
+      "account": "user-087",
+      "time": 70855,
+      "cents": 16786
+    },
+    {
+      "account": "user-021",
+      "time": 70881,
+      "cents": 3737
+    },
+    {
+      "account": "user-073",
+      "time": 70883,
+      "cents": 653
+    },
+    {
+      "account": "user-000",
+      "time": 70899,
+      "cents": 1147
+    },
+    {
+      "account": "user-068",
+      "time": 70926,
+      "cents": 3234
+    },
+    {
+      "account": "user-098",
+      "time": 70944,
+      "cents": 1759
+    },
+    {
+      "account": "user-039",
+      "time": 70948,
+      "cents": 837
+    },
+    {
+      "account": "user-010",
+      "time": 70956,
+      "cents": 712
+    },
+    {
+      "account": "user-005",
+      "time": 70961,
+      "cents": 28376
+    },
+    {
+      "account": "user-005",
+      "time": 70977,
+      "cents": 1531
+    },
+    {
+      "account": "user-077",
+      "time": 70991,
+      "cents": 6363
+    },
+    {
+      "account": "user-084",
+      "time": 71016,
+      "cents": 4848
+    },
+    {
+      "account": "user-044",
+      "time": 71017,
+      "cents": 2102
+    },
+    {
+      "account": "user-000",
+      "time": 71055,
+      "cents": 11448
+    },
+    {
+      "account": "user-035",
+      "time": 71058,
+      "cents": 24286
+    },
+    {
+      "account": "user-037",
+      "time": 71060,
+      "cents": 7323
+    },
+    {
+      "account": "user-030",
+      "time": 71080,
+      "cents": 4325
+    },
+    {
+      "account": "user-060",
+      "time": 71106,
+      "cents": 3903
+    },
+    {
+      "account": "user-001",
+      "time": 71205,
+      "cents": 638
+    },
+    {
+      "account": "user-086",
+      "time": 71261,
+      "cents": 6232
+    },
+    {
+      "account": "user-073",
+      "time": 71263,
+      "cents": 2824
+    },
+    {
+      "account": "user-001",
+      "time": 71299,
+      "cents": 1640
+    },
+    {
+      "account": "user-100",
+      "time": 71332,
+      "cents": 7443
+    },
+    {
+      "account": "user-020",
+      "time": 71402,
+      "cents": 4648
+    },
+    {
+      "account": "user-007",
+      "time": 71427,
+      "cents": 21587
+    },
+    {
+      "account": "user-013",
+      "time": 71445,
+      "cents": 5160
+    },
+    {
+      "account": "user-054",
+      "time": 71456,
+      "cents": 3568
+    },
+    {
+      "account": "user-087",
+      "time": 71459,
+      "cents": 3089
+    },
+    {
+      "account": "user-047",
+      "time": 71502,
+      "cents": 4249
+    },
+    {
+      "account": "user-072",
+      "time": 71538,
+      "cents": 1620
+    },
+    {
+      "account": "user-047",
+      "time": 71608,
+      "cents": 1069
+    },
+    {
+      "account": "user-070",
+      "time": 71667,
+      "cents": 12423
+    },
+    {
+      "account": "user-066",
+      "time": 71684,
+      "cents": 746
+    },
+    {
+      "account": "user-073",
+      "time": 71702,
+      "cents": 4617
+    },
+    {
+      "account": "user-088",
+      "time": 71794,
+      "cents": 5763
+    },
+    {
+      "account": "user-007",
+      "time": 71794,
+      "cents": 10191
+    },
+    {
+      "account": "user-092",
+      "time": 71854,
+      "cents": 1934
+    },
+    {
+      "account": "user-037",
+      "time": 71859,
+      "cents": 739
+    },
+    {
+      "account": "user-057",
+      "time": 71893,
+      "cents": 8141
+    },
+    {
+      "account": "user-057",
+      "time": 71918,
+      "cents": 9810
+    },
+    {
+      "account": "user-096",
+      "time": 71942,
+      "cents": 19936
+    },
+    {
+      "account": "user-004",
+      "time": 71979,
+      "cents": 4276
+    },
+    {
+      "account": "user-113",
+      "time": 71981,
+      "cents": 1072
+    },
+    {
+      "account": "user-012",
+      "time": 72001,
+      "cents": 7028
+    },
+    {
+      "account": "user-066",
+      "time": 72006,
+      "cents": 1091
+    },
+    {
+      "account": "user-045",
+      "time": 72018,
+      "cents": 1522
+    },
+    {
+      "account": "user-060",
+      "time": 72025,
+      "cents": 6179
+    },
+    {
+      "account": "user-090",
+      "time": 72029,
+      "cents": 11943
+    },
+    {
+      "account": "user-047",
+      "time": 72050,
+      "cents": 7143
+    },
+    {
+      "account": "user-019",
+      "time": 72120,
+      "cents": 1833
+    },
+    {
+      "account": "user-118",
+      "time": 72169,
+      "cents": 2896
+    },
+    {
+      "account": "user-002",
+      "time": 72179,
+      "cents": 7513
+    },
+    {
+      "account": "user-020",
+      "time": 72238,
+      "cents": 4411
+    },
+    {
+      "account": "user-080",
+      "time": 72257,
+      "cents": 10017
+    },
+    {
+      "account": "user-010",
+      "time": 72281,
+      "cents": 377
+    },
+    {
+      "account": "user-014",
+      "time": 72309,
+      "cents": 2092
+    },
+    {
+      "account": "user-096",
+      "time": 72330,
+      "cents": 9217
+    },
+    {
+      "account": "user-037",
+      "time": 72332,
+      "cents": 941
+    },
+    {
+      "account": "user-029",
+      "time": 72366,
+      "cents": 3492
+    },
+    {
+      "account": "user-024",
+      "time": 72375,
+      "cents": 2578
+    },
+    {
+      "account": "user-035",
+      "time": 72440,
+      "cents": 25646
+    },
+    {
+      "account": "user-074",
+      "time": 72608,
+      "cents": 3332
+    },
+    {
+      "account": "user-030",
+      "time": 72633,
+      "cents": 8647
+    },
+    {
+      "account": "user-043",
+      "time": 72643,
+      "cents": 2135
+    },
+    {
+      "account": "user-051",
+      "time": 72664,
+      "cents": 2091
+    },
+    {
+      "account": "user-003",
+      "time": 72692,
+      "cents": 497
+    },
+    {
+      "account": "user-000",
+      "time": 72744,
+      "cents": 747
+    },
+    {
+      "account": "user-046",
+      "time": 72769,
+      "cents": 762
+    },
+    {
+      "account": "user-016",
+      "time": 72771,
+      "cents": 1116
+    },
+    {
+      "account": "user-078",
+      "time": 72824,
+      "cents": 2432
+    },
+    {
+      "account": "user-005",
+      "time": 72835,
+      "cents": 647
+    },
+    {
+      "account": "user-118",
+      "time": 72891,
+      "cents": 4583
+    },
+    {
+      "account": "user-114",
+      "time": 72987,
+      "cents": 1384
+    },
+    {
+      "account": "user-069",
+      "time": 73005,
+      "cents": 102997
+    },
+    {
+      "account": "user-059",
+      "time": 73020,
+      "cents": 1777
+    },
+    {
+      "account": "user-033",
+      "time": 73184,
+      "cents": 3755
+    },
+    {
+      "account": "user-085",
+      "time": 73225,
+      "cents": 2468
+    },
+    {
+      "account": "user-096",
+      "time": 73269,
+      "cents": 5557
+    },
+    {
+      "account": "user-050",
+      "time": 73289,
+      "cents": 3548
+    },
+    {
+      "account": "user-069",
+      "time": 73376,
+      "cents": 620
+    },
+    {
+      "account": "user-028",
+      "time": 73389,
+      "cents": 3442
+    },
+    {
+      "account": "user-038",
+      "time": 73394,
+      "cents": 2426
+    },
+    {
+      "account": "user-048",
+      "time": 73417,
+      "cents": 3484
+    },
+    {
+      "account": "user-035",
+      "time": 73459,
+      "cents": 2578
+    },
+    {
+      "account": "user-016",
+      "time": 73484,
+      "cents": 1951
+    },
+    {
+      "account": "user-082",
+      "time": 73502,
+      "cents": 8654
+    },
+    {
+      "account": "user-016",
+      "time": 73517,
+      "cents": 2313
+    },
+    {
+      "account": "user-003",
+      "time": 73522,
+      "cents": 14794
+    },
+    {
+      "account": "user-113",
+      "time": 73583,
+      "cents": 4046
+    },
+    {
+      "account": "user-038",
+      "time": 73611,
+      "cents": 5240
+    },
+    {
+      "account": "user-038",
+      "time": 73692,
+      "cents": 2445
+    },
+    {
+      "account": "user-028",
+      "time": 73706,
+      "cents": 2009
+    },
+    {
+      "account": "user-001",
+      "time": 73765,
+      "cents": 7057
+    },
+    {
+      "account": "user-070",
+      "time": 73842,
+      "cents": 2779
+    },
+    {
+      "account": "user-001",
+      "time": 73861,
+      "cents": 1211
+    },
+    {
+      "account": "user-114",
+      "time": 74014,
+      "cents": 9646
+    },
+    {
+      "account": "user-037",
+      "time": 74108,
+      "cents": 157
+    },
+    {
+      "account": "user-001",
+      "time": 74112,
+      "cents": 2260
+    },
+    {
+      "account": "user-030",
+      "time": 74251,
+      "cents": 1265
+    },
+    {
+      "account": "user-039",
+      "time": 74353,
+      "cents": 6808
+    },
+    {
+      "account": "user-028",
+      "time": 74612,
+      "cents": 22115
+    },
+    {
+      "account": "user-075",
+      "time": 74627,
+      "cents": 1063
+    },
+    {
+      "account": "user-050",
+      "time": 74654,
+      "cents": 2748
+    },
+    {
+      "account": "user-049",
+      "time": 74660,
+      "cents": 5124
+    },
+    {
+      "account": "user-048",
+      "time": 74838,
+      "cents": 1290
+    },
+    {
+      "account": "user-008",
+      "time": 74843,
+      "cents": 735
+    },
+    {
+      "account": "user-003",
+      "time": 74854,
+      "cents": 417
+    },
+    {
+      "account": "user-058",
+      "time": 74905,
+      "cents": 7459
+    },
+    {
+      "account": "user-018",
+      "time": 74955,
+      "cents": 2893
+    },
+    {
+      "account": "user-064",
+      "time": 74985,
+      "cents": 23549
+    },
+    {
+      "account": "user-066",
+      "time": 75080,
+      "cents": 739
+    },
+    {
+      "account": "user-021",
+      "time": 75143,
+      "cents": 16814
+    },
+    {
+      "account": "user-001",
+      "time": 75173,
+      "cents": 536
+    },
+    {
+      "account": "user-025",
+      "time": 75242,
+      "cents": 470
+    },
+    {
+      "account": "user-056",
+      "time": 75259,
+      "cents": 5077
+    },
+    {
+      "account": "user-093",
+      "time": 75404,
+      "cents": 4764
+    },
+    {
+      "account": "user-008",
+      "time": 75415,
+      "cents": 1734
+    },
+    {
+      "account": "user-050",
+      "time": 75428,
+      "cents": 7231
+    },
+    {
+      "account": "user-111",
+      "time": 75429,
+      "cents": 937
+    },
+    {
+      "account": "user-082",
+      "time": 75444,
+      "cents": 1381
+    },
+    {
+      "account": "user-053",
+      "time": 75545,
+      "cents": 6252
+    },
+    {
+      "account": "user-007",
+      "time": 75553,
+      "cents": 1491
+    },
+    {
+      "account": "user-075",
+      "time": 75629,
+      "cents": 2560
+    },
+    {
+      "account": "user-006",
+      "time": 75632,
+      "cents": 4193
+    },
+    {
+      "account": "user-031",
+      "time": 75839,
+      "cents": 1496
+    },
+    {
+      "account": "user-004",
+      "time": 75874,
+      "cents": 8073
+    },
+    {
+      "account": "user-026",
+      "time": 76233,
+      "cents": 11003
+    },
+    {
+      "account": "user-011",
+      "time": 76266,
+      "cents": 1624
+    },
+    {
+      "account": "user-012",
+      "time": 76276,
+      "cents": 4308
+    },
+    {
+      "account": "user-117",
+      "time": 76504,
+      "cents": 3339
+    },
+    {
+      "account": "user-039",
+      "time": 76522,
+      "cents": 3361
+    },
+    {
+      "account": "user-019",
+      "time": 76606,
+      "cents": 393
+    },
+    {
+      "account": "user-015",
+      "time": 76648,
+      "cents": 4745
+    },
+    {
+      "account": "user-112",
+      "time": 76806,
+      "cents": 648
+    },
+    {
+      "account": "user-075",
+      "time": 77117,
+      "cents": 5019
+    },
+    {
+      "account": "user-080",
+      "time": 77358,
+      "cents": 1445
+    },
+    {
+      "account": "user-017",
+      "time": 77407,
+      "cents": 2011
+    },
+    {
+      "account": "user-014",
+      "time": 77568,
+      "cents": 13713
+    },
+    {
+      "account": "user-031",
+      "time": 77710,
+      "cents": 2096
+    },
+    {
+      "account": "user-054",
+      "time": 77731,
+      "cents": 1617
+    },
+    {
+      "account": "user-095",
+      "time": 77797,
+      "cents": 1933
+    },
+    {
+      "account": "user-014",
+      "time": 77826,
+      "cents": 6203
+    },
+    {
+      "account": "user-020",
+      "time": 78178,
+      "cents": 389
+    },
+    {
+      "account": "user-059",
+      "time": 79124,
+      "cents": 986
+    },
+    {
+      "account": "user-097",
+      "time": 79244,
+      "cents": 26135
+    },
+    {
+      "account": "user-019",
+      "time": 81134,
+      "cents": 6648
+    },
+    {
+      "account": "user-099",
+      "time": 81631,
+      "cents": 3465
+    }
+  ]
+}

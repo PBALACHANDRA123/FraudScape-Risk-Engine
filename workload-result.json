@@ -1,0 +1,12 @@
+{
+  "source": "synthetic seed 42",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "rows_per_batch": 1000,
+  "repetitions": 300,
+  "warmup": 25,
+  "median_ms": 0.924763,
+  "p95_ms": 1.137002,
+  "flagged": 18
+}

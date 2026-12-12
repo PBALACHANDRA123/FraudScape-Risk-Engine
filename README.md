@@ -38,3 +38,9 @@ Benchmarks use 100 warm-up calls and 1,000 timed calls against the sample. They 
 ## Browser demo
 
 [Run the sample engine](https://pbalachandra123.github.io/demos.html?project=FraudScape-Risk-Engine). The browser runs the Python engine via WebAssembly. Run locally or use the container for the HTTP API and persistent run history. Successful main-branch CI runs export the smoke-tested image as a GitHub Actions artifact for seven days.
+
+## Synthetic workload
+
+Run `python workload.py` to regenerate [1,000 transactions](workload.json) and time 300 independent batches after 25 warmups. Seed 42 combines 980 purchases with a skewed account mix and lunchtime/evening peaks, plus four scripted bursts of five payments. Time is seconds since midnight. No bank data or verified fraud labels are used.
+
+[Recorded run](workload-result.json) on Linux x86-64, Python 3.12.16. Median 0.925 ms, nearest-rank p95 1.137 ms per 1,000-row batch. 18 payments triggered at least one rule. This measures in-process scoring only, excluding parsing, network and database costs. Flag count does not measure accuracy.
