@@ -50,3 +50,11 @@ Run `python workload.py` to regenerate [1,000 transactions](workload.json) and t
 Run `python replay.py` for 100 independent batches of 1,000 generated payments. The [result](evidence/replay.json) excludes HTTP and persistence. Review checkboxes in the local UI reset on rerun.
 
 Download [creditcard.csv](https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv) from the [TensorFlow example](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data). Install pandas 2.2.3 and scikit-learn 1.8.0 separately and run `python classifier.py creditcard.csv`. See the [chronological holdout](evidence/holdout.json). Logistic regression missed 33 of 75 positives and flagged 7 negatives. The amount-only baseline detected 4 of 75. The dataset lacks account IDs, so this experiment cannot validate the sliding window. The classifier runs offline only.
+
+## Local case review
+
+Add a unique synthetic string `id` to each payment. Use `python review.py ingest < payments.json`, then `python review.py list` and `python review.py escalate --case HASH` or `dismiss`. The local SQLite queue retains hashed IDs, payment fingerprints, signals and timestamped decisions until its owner removes the database. Keep this single-operator demo on a private device with synthetic data. Hashes do not anonymize payments. Replay is idempotent for unchanged batches. The window resets between batches. Browser review ticks remain separate.
+
+## Local API controls and load checks
+
+When RUN_TOKEN is set, POST /api/run requires the matching bearer token. Use an API client in this mode. The sample UI sends no credentials. STORE_RESULTS=0 skips SQLite writes for future runs. It does not erase historical results. Neither setting creates user accounts. Keep this development server on loopback with synthetic inputs. Avoid sensitive information in saved runs. Run `python load_check.py` from the repository root to replay the bundled sample against a temporary local SQLite database. See evidence/load.json for measured latency and failures by concurrency level.
