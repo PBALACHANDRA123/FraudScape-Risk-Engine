@@ -36,3 +36,22 @@ run.addEventListener("click", async () => {
   }
 });
 loadSample();
+
+const review = document.createElement("section");
+output.before(review);
+new MutationObserver(() => {
+  review.replaceChildren();
+  if (!output.textContent) return;
+  const rows = JSON.parse(output.textContent).transactions;
+  const heading = document.createElement("h3");
+  const flagged = rows.flatMap((r,i) => r.signals.length ? [{...r, index:i+1}] : []);
+  heading.textContent = flagged.length + " of " + rows.length + " payments flagged";
+  review.append(heading);
+  for (const row of flagged) {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    label.append(box, " Reviewed #"+row.index+" · "+row.signals.join(", "));
+    review.append(label, document.createElement("br"));
+  }
+}).observe(output, {childList:true});

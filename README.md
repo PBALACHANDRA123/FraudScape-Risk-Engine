@@ -44,3 +44,9 @@ Benchmarks use 100 warm-up calls and 1,000 timed calls against the sample. They 
 Run `python workload.py` to regenerate [1,000 transactions](workload.json) and time 300 independent batches after 25 warmups. Seed 42 combines 980 purchases with a skewed account mix and lunchtime/evening peaks, plus four scripted bursts of five payments. Time is seconds since midnight. No bank data or verified fraud labels are used.
 
 [Recorded run](workload-result.json) on Linux x86-64, Python 3.12.16. Median 0.925 ms, nearest-rank p95 1.137 ms per 1,000-row batch. 18 payments triggered at least one rule. This measures in-process scoring only, excluding parsing, network and database costs. Flag count does not measure accuracy.
+
+## Offline evaluation and review
+
+Run `python replay.py` for 100 independent batches of 1,000 generated payments. The [result](evidence/replay.json) excludes HTTP and persistence. Review checkboxes in the local UI reset on rerun.
+
+Download [creditcard.csv](https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv) from the [TensorFlow example](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data). Install pandas 2.2.3 and scikit-learn 1.8.0 separately and run `python classifier.py creditcard.csv`. See the [chronological holdout](evidence/holdout.json). Logistic regression missed 33 of 75 positives and flagged 7 negatives. The amount-only baseline detected 4 of 75. The dataset lacks account IDs, so this experiment cannot validate the sliding window. The classifier runs offline only.

@@ -1,0 +1,1 @@
+{"source": "synthetic seeds 0 through 99", "rows": 100000, "flagged": 2007, "p95_batch_ms": 1.241322, "batch_size": 1000, "python": "3.12.16", "arch": "x86_64"}
