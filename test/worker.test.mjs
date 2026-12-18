@@ -56,12 +56,20 @@ const ROWS = [
   {account: "demo-1", time: 1030, cents: 50000},
   {account: "demo-2", time: 1040, cents: 1500}
 ];
-const as = owner => ({"oai-authenticated-user-id": owner, "Content-Type": "application/json"});
-const post = (worker, env, owner, body) => worker.fetch(new Request(`${ORIGIN}/api/batches`, {
-  method: "POST",
-  headers: as(owner),
-  body: JSON.stringify(body)
-}), env);
+const TEST_SECRET = "local-test-secret";
+const emailFor = owner => `${owner}@example.test`;
+const envFor = (env, owner) => ({...env, SESSION_SECRET: TEST_SECRET, ALLOWED_EMAIL: emailFor(owner)});
+
+async function as(owner, contentType = "application/json") {
+  const token = await signSession(TEST_SECRET, {email: emailFor(owner), exp: 4102444800});
+  return {Cookie: `app_session=${token}`, "Content-Type": contentType};
+}
+
+async function post(worker, env, owner, body) {
+  return worker.fetch(new Request(`${ORIGIN}/api/batches`, {
+    method: "POST", headers: await as(owner), body: JSON.stringify(body)
+  }), envFor(env, owner));
+}
 
 test("session, health, static assets and metrics", async () => {
   const {worker, cleanup} = await loadWorker();
@@ -69,7 +77,7 @@ test("session, health, static assets and metrics", async () => {
   try {
     const links = {loginUrl: "/auth/login", logoutUrl: "/auth/logout"};
     assert.deepEqual(await (await worker.fetch(new Request(`${ORIGIN}/api/session`), env)).json(), {signedIn: false, authMode: "none", email: null, ...links});
-    assert.deepEqual(await (await worker.fetch(new Request(`${ORIGIN}/api/session`, {headers: as("u")}), env)).json(), {signedIn: true, authMode: "chatgpt", email: null, ...links});
+    assert.deepEqual(await (await worker.fetch(new Request(`${ORIGIN}/api/session`, {headers: await as("u")}), envFor(env, "u"))).json(), {signedIn: true, authMode: "google", email: emailFor("u"), ...links});
     const health = await worker.fetch(new Request(`${ORIGIN}/health`), env);
     assert.equal(health.status, 200);
     const body = await health.json();
@@ -97,6 +105,28 @@ test("the API is closed without an identity", async () => {
   }
 });
 
+test("the fixed Worker ignores forwarded identity metadata and preserves Google sessions", async () => {
+  const {worker, cleanup} = await loadWorker();
+  const env = envFor({DB: fakeD1()}, "fixture");
+  try {
+    // Run in process with synthetic data only.
+    for (const name of ["oai-authenticated-user-id", "cf-access-authenticated-user-email"]) {
+      const headers = {[name]: "untrusted@example.test"};
+      assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers}), env)).status, 401);
+      const session = await worker.fetch(new Request(`${ORIGIN}/api/session`, {headers}), env);
+      assert.equal((await session.json()).signedIn, false);
+      const signed = await worker.fetch(new Request(`${ORIGIN}/api/session`, {
+        headers: {...headers, ...await as("fixture")}
+      }), env);
+      const body = await signed.json();
+      assert.equal(body.authMode, "google");
+      assert.equal(body.email, emailFor("fixture"));
+    }
+  } finally {
+    cleanup();
+  }
+});
+
 test("scoring a batch stores it, groups cases and lists them", async () => {
   const {worker, cleanup} = await loadWorker();
   const env = {DB: fakeD1()};
@@ -108,11 +138,11 @@ test("scoring a batch stores it, groups cases and lists them", async () => {
     assert.equal(body.cases[0].account, "demo-1");
     assert.equal(body.cases[0].score, 90);
 
-    const cases = await (await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: as("owner-a")}), env)).json();
+    const cases = await (await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).json();
     assert.equal(cases.cases.length, 1);
     assert.equal(cases.cases[0].decision, "open");
 
-    const stats = await (await worker.fetch(new Request(`${ORIGIN}/api/stats`, {headers: as("owner-a")}), env)).json();
+    const stats = await (await worker.fetch(new Request(`${ORIGIN}/api/stats`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).json();
     assert.equal(stats.batches, 1);
     assert.equal(stats.transactions, 5);
     assert.equal(stats.flagged_accounts, 1);
@@ -129,16 +159,15 @@ test("one account cannot see, review or delete another account's batch", async (
     const created = await (await post(worker, env, "owner-a", {transactions: ROWS})).json();
     const id = created.batch.id;
 
-    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}`, {headers: as("owner-b")}), env)).status, 404);
-    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}`, {method: "DELETE", headers: as("owner-b")}), env)).status, 404);
+    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}`, {headers: await as("owner-b")}), envFor(env, "owner-b"))).status, 404);
+    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}`, {method: "DELETE", headers: await as("owner-b")}), envFor(env, "owner-b"))).status, 404);
     const review = await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}/cases/demo-1/review`, {
-      method: "POST", headers: as("owner-b"), body: JSON.stringify({decision: "confirmed"})
-    }), env);
+      method: "POST", headers: await as("owner-b"), body: JSON.stringify({decision: "confirmed"})
+    }), envFor(env, "owner-b"));
     assert.equal(review.status, 404);
-    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: as("owner-b")}), env)).json ? true : true, true);
-    const otherCases = await (await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: as("owner-b")}), env)).json();
+    const otherCases = await (await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: await as("owner-b")}), envFor(env, "owner-b"))).json();
     assert.equal(otherCases.cases.length, 0);
-    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}`, {headers: as("owner-a")}), env)).status, 200);
+    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).status, 200);
   } finally {
     cleanup();
   }
@@ -151,27 +180,27 @@ test("review decisions stick, filter, and show up in the stats and CSV", async (
     const created = await (await post(worker, env, "owner-a", {transactions: ROWS})).json();
     const id = created.batch.id;
     const reviewed = await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}/cases/demo-1/review`, {
-      method: "POST", headers: as("owner-a"), body: JSON.stringify({decision: "confirmed", note: "called the customer"})
-    }), env);
+      method: "POST", headers: await as("owner-a"), body: JSON.stringify({decision: "confirmed", note: "called the customer"})
+    }), envFor(env, "owner-a"));
     assert.equal(reviewed.status, 200);
     const updated = await reviewed.json();
     assert.equal(updated.decision, "confirmed");
     assert.equal(updated.note, "called the customer");
 
-    const confirmed = await (await worker.fetch(new Request(`${ORIGIN}/api/cases?decision=confirmed`, {headers: as("owner-a")}), env)).json();
+    const confirmed = await (await worker.fetch(new Request(`${ORIGIN}/api/cases?decision=confirmed`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).json();
     assert.equal(confirmed.cases.length, 1);
-    const open = await (await worker.fetch(new Request(`${ORIGIN}/api/cases?decision=open`, {headers: as("owner-a")}), env)).json();
+    const open = await (await worker.fetch(new Request(`${ORIGIN}/api/cases?decision=open`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).json();
     assert.equal(open.cases.length, 0);
 
-    const stats = await (await worker.fetch(new Request(`${ORIGIN}/api/stats`, {headers: as("owner-a")}), env)).json();
+    const stats = await (await worker.fetch(new Request(`${ORIGIN}/api/stats`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).json();
     assert.deepEqual(stats.decisions, {confirmed: 1});
 
-    const csv = await (await worker.fetch(new Request(`${ORIGIN}/api/export.csv`, {headers: as("owner-a")}), env)).text();
+    const csv = await (await worker.fetch(new Request(`${ORIGIN}/api/export.csv`, {headers: await as("owner-a")}), envFor(env, "owner-a"))).text();
     assert.match(csv, /demo-1,90/);
 
     const badDecision = await worker.fetch(new Request(`${ORIGIN}/api/batches/${id}/cases/demo-1/review`, {
-      method: "POST", headers: as("owner-a"), body: JSON.stringify({decision: "maybe"})
-    }), env);
+      method: "POST", headers: await as("owner-a"), body: JSON.stringify({decision: "maybe"})
+    }), envFor(env, "owner-a"));
     assert.equal(badDecision.status, 400);
   } finally {
     cleanup();
@@ -187,13 +216,13 @@ test("invalid batches and oversized bodies are refused with clear statuses", asy
     assert.match((await bad.json()).error, /never go backwards/);
 
     const wrongType = await worker.fetch(new Request(`${ORIGIN}/api/batches`, {
-      method: "POST", headers: {"oai-authenticated-user-id": "owner-a", "Content-Type": "text/plain"}, body: "x"
-    }), env);
+      method: "POST", headers: await as("owner-a", "text/plain"), body: "x"
+    }), envFor(env, "owner-a"));
     assert.equal(wrongType.status, 415);
 
     const tooBig = await worker.fetch(new Request(`${ORIGIN}/api/batches`, {
-      method: "POST", headers: as("owner-a"), body: JSON.stringify({text: "a,1,1\n".repeat(12000)})
-    }), env);
+      method: "POST", headers: await as("owner-a"), body: JSON.stringify({text: "a,1,1\n".repeat(12000)})
+    }), envFor(env, "owner-a"));
     assert.equal(tooBig.status, 413);
   } finally {
     cleanup();
@@ -206,10 +235,10 @@ test("rate limits one account without touching another", async () => {
   try {
     let last = 0;
     for (let i = 0; i < 125; i += 1) {
-      last = (await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: as("noisy")}), env)).status;
+      last = (await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: await as("noisy")}), envFor(env, "noisy"))).status;
     }
     assert.equal(last, 429);
-    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: as("quiet")}), env)).status, 200);
+    assert.equal((await worker.fetch(new Request(`${ORIGIN}/api/cases`, {headers: await as("quiet")}), envFor(env, "quiet"))).status, 200);
   } finally {
     cleanup();
   }
