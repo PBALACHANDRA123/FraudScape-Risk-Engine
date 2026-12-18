@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudScape — transaction risk, explained</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark">FS</span> FraudScape</div>
+  <div class="account">
+    <a id="account" href="/signin-with-chatgpt?return_to=/" hidden>Sign in with ChatGPT</a>
+    <span id="who" class="muted">Checking your session…</span>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Score a batch, see why, review the cases</h1>
+    <p class="lede">Paste transactions as CSV or JSON. Every scored payment names the rule that fired, accounts are grouped into cases, and your review decisions are kept per account. Deterministic rules, no model, no black box.</p>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="card-head">
+        <h2>New batch</h2>
+        <button id="sample" class="link" type="button">Load example</button>
+      </div>
+      <label for="input">Transactions — CSV <code>account,time,cents</code> or JSON</label>
+      <textarea id="input" spellcheck="false" placeholder="account,time,cents&#10;demo-1,1000,2000&#10;demo-1,1010,3000&#10;demo-1,1020,60000&#10;demo-1,1030,50000"></textarea>
+      <p class="hint">Times are seconds and never go backwards. Amounts are integer cents. Up to 1,000 transactions and 500 accounts.</p>
+      <button id="score" class="primary" type="button">Score batch</button>
+      <p id="status" class="status" role="status"></p>
+    </article>
+
+    <article class="card" id="result-card" hidden>
+      <div class="card-head"><h2>Batch result</h2></div>
+      <div id="result-summary" class="summary"></div>
+      <div id="result-cases" class="cases"></div>
+      <p class="hint" id="rules"></p>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Cases</h2>
+      <div class="tools">
+        <select id="filter" aria-label="Filter cases by decision">
+          <option value="">All decisions</option>
+          <option value="open">Open</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="dismissed">Dismissed</option>
+        </select>
+        <a id="export" class="ghost" href="/api/export.csv">Export CSV</a>
+      </div>
+    </div>
+    <div id="stats" class="summary"></div>
+    <table class="list">
+      <thead><tr><th>Account</th><th>Score</th><th>Signals</th><th>Decision</th><th class="num">Flagged</th></tr></thead>
+      <tbody id="case-rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>No cases yet. Score a batch and flagged accounts will appear here.</p>
+  </section>
+
+  <section class="card" id="detail-card" hidden>
+    <div class="card-head">
+      <h2 id="detail-title">Case</h2>
+      <button id="close-detail" class="link" type="button">Close</button>
+    </div>
+    <div id="detail-body"></div>
+    <label for="note">Review note</label>
+    <input id="note" type="text" maxlength="500" placeholder="Why this decision?">
+    <div class="actions">
+      <button class="primary" id="confirm" type="button">Confirm risk</button>
+      <button class="ghost" id="dismiss" type="button">Dismiss</button>
+      <button class="ghost" id="reopen" type="button">Reopen</button>
+    </div>
+    <p id="detail-status" class="status" role="status"></p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Batch history</h2></div>
+    <table class="list">
+      <thead><tr><th>When</th><th class="num">Transactions</th><th class="num">Flagged accounts</th><th class="num">Highest score</th><th></th></tr></thead>
+      <tbody id="batch-rows"></tbody>
+    </table>
+    <button id="more" class="ghost" type="button" hidden>Load more</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Deterministic rules, synthetic data only. Not a fraud verdict.</span>
+  <a href="/health">Service health</a>
+</footer>
+</body>
+</html>

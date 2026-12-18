@@ -1,0 +1,299 @@
+const $ = id => document.getElementById(id);
+const state = {signedIn: false, cursor: null, cases: [], detail: null};
+
+const SAMPLE = [
+  "account,time,cents",
+  "demo-1,1000,2000",
+  "demo-1,1010,3000",
+  "demo-1,1020,60000",
+  "demo-1,1030,50000",
+  "demo-2,1040,1500"
+].join("\n");
+
+const money = cents => `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+
+function say(text, kind = "", target = "status") {
+  const node = $(target);
+  node.textContent = text;
+  node.className = `status ${kind}`;
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {cache: "no-store", ...options});
+  const type = response.headers.get("content-type") || "";
+  const body = type.includes("application/json") ? await response.json() : await response.text();
+  if (!response.ok) throw new Error((body && body.error) || `Request failed (${response.status})`);
+  return body;
+}
+
+function tag(text, hot) {
+  const span = document.createElement("span");
+  span.className = hot ? "tag hot" : "tag";
+  span.textContent = text.replace(/_/g, " ");
+  return span;
+}
+
+function summaryChips(target, batch) {
+  const box = $(target);
+  box.replaceChildren();
+  const chips = [
+    `${batch.transactions} transactions`,
+    `${batch.accounts} accounts`,
+    `${batch.flagged} flagged account${batch.flagged === 1 ? "" : "s"}`,
+    `highest score ${batch.highest_score}`,
+    `total ${money(batch.total_cents)}`
+  ];
+  for (const text of chips) {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = text;
+    box.append(chip);
+  }
+}
+
+function renderBatchResult(payload) {
+  $("result-card").hidden = false;
+  summaryChips("result-summary", payload.batch);
+  const box = $("result-cases");
+  box.replaceChildren();
+  if (!payload.cases.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "Nothing crossed a threshold in this batch. Every payment was under the rules.";
+    box.append(empty);
+  }
+  for (const item of payload.cases.slice(0, 8)) {
+    const card = document.createElement("div");
+    card.className = "case";
+    const head = document.createElement("div");
+    head.className = "case-head";
+    const account = document.createElement("span");
+    account.className = "case-account";
+    account.textContent = item.account;
+    const score = document.createElement("span");
+    score.className = "case-score";
+    score.textContent = `score ${item.score}`;
+    head.append(account, score);
+    const tags = document.createElement("div");
+    tags.className = "tags";
+    for (const signal of item.signals) tags.append(tag(signal, true));
+    tags.append(tag(`${item.flagged} flagged of ${item.transactions}`, false));
+    card.append(head, tags);
+    box.append(card);
+  }
+}
+
+async function score() {
+  const text = $("input").value;
+  if (!text.trim()) return say("Paste a batch first.", "error");
+  $("score").disabled = true;
+  say("Scoring…");
+  try {
+    const body = text.trim().startsWith("[") || text.trim().startsWith("{")
+      ? {transactions: JSON.parse(text).transactions || JSON.parse(text)}
+      : {text};
+    const result = await api("/api/batches", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    renderBatchResult(result);
+    say(`Scored ${result.batch.transactions} transactions, ${result.batch.flagged} flagged account${result.batch.flagged === 1 ? "" : "s"}.`, "ok");
+    await Promise.all([loadCases(), loadStats(), loadBatches(true)]);
+  } catch (error) {
+    say(error.message, "error");
+  } finally {
+    $("score").disabled = false;
+  }
+}
+
+async function loadCases() {
+  const decision = $("filter").value;
+  try {
+    const {cases} = await api(`/api/cases${decision ? `?decision=${decision}` : ""}`);
+    state.cases = cases;
+    const body = $("case-rows");
+    body.replaceChildren();
+    for (const item of cases) {
+      const tr = document.createElement("tr");
+      const account = document.createElement("td");
+      account.textContent = item.account;
+      const score = document.createElement("td");
+      score.className = "num";
+      score.textContent = String(item.score);
+      const signals = document.createElement("td");
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      for (const signal of item.signals) tags.append(tag(signal, true));
+      signals.append(tags);
+      const decisionCell = document.createElement("td");
+      const badge = document.createElement("span");
+      badge.className = `decision ${item.decision}`;
+      badge.textContent = item.decision;
+      decisionCell.append(badge);
+      const flagged = document.createElement("td");
+      flagged.className = "num";
+      flagged.textContent = String(item.flagged);
+      tr.append(account, score, signals, decisionCell, flagged);
+      tr.addEventListener("click", () => openCase(item));
+      body.append(tr);
+    }
+    $("empty").hidden = cases.length > 0;
+  } catch (error) {
+    say(error.message, "error");
+  }
+}
+
+async function openCase(item) {
+  state.detail = item;
+  $("detail-card").hidden = false;
+  $("detail-title").textContent = `${item.account} · score ${item.score}`;
+  $("note").value = item.note || "";
+  say(item.decision === "open" ? "Not reviewed yet." : `Reviewed ${new Date(item.reviewed_at).toLocaleString()}: ${item.decision}.`, "", "detail-status");
+  const body = $("detail-body");
+  body.replaceChildren();
+  const facts = document.createElement("div");
+  facts.className = "summary";
+  for (const text of [`${item.transactions} transactions`, `${item.flagged} flagged`, `${money(item.cents)} total`]) {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = text;
+    facts.append(chip);
+  }
+  body.append(facts);
+  try {
+    const detail = await api(`/api/batches/${item.batch_id}`);
+    const flaggedRows = detail.transactions.filter(row => row.account === item.account && row.score > 0);
+    const table = document.createElement("table");
+    table.className = "timeline";
+    table.innerHTML = "<thead><tr><th>Time</th><th class='num'>Amount</th><th>Signals</th></tr></thead>";
+    const tbody = document.createElement("tbody");
+    for (const row of flaggedRows) {
+      const tr = document.createElement("tr");
+      const time = document.createElement("td");
+      time.textContent = `${row.time}s`;
+      const amount = document.createElement("td");
+      amount.className = "num";
+      amount.textContent = money(row.cents);
+      const signals = document.createElement("td");
+      signals.textContent = row.signals.map(s => s.replace(/_/g, " ")).join(", ");
+      tr.append(time, amount, signals);
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    body.append(table);
+  } catch (error) {
+    say(error.message, "error", "detail-status");
+  }
+  $("detail-card").scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+
+async function review(decision) {
+  if (!state.detail) return;
+  try {
+    const updated = await api(`/api/batches/${state.detail.batch_id}/cases/${encodeURIComponent(state.detail.account)}/review`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({decision, note: $("note").value})
+    });
+    say(`Marked ${updated.decision}.`, "ok", "detail-status");
+    await Promise.all([loadCases(), loadStats()]);
+  } catch (error) {
+    say(error.message, "error", "detail-status");
+  }
+}
+
+async function loadStats() {
+  try {
+    const data = await api("/api/stats");
+    const box = $("stats");
+    box.replaceChildren();
+    const entries = [
+      `${data.batches} batch${data.batches === 1 ? "" : "es"}`,
+      `${data.transactions} transactions`,
+      `${data.flagged_accounts} flagged accounts`
+    ];
+    for (const [decision, value] of Object.entries(data.decisions || {})) entries.push(`${value} ${decision}`);
+    for (const text of entries) {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = text;
+      box.append(chip);
+    }
+  } catch { /* the table is the important part */ }
+}
+
+async function loadBatches(reset = false) {
+  if (reset) {
+    state.cursor = null;
+    $("batch-rows").replaceChildren();
+  }
+  const params = new URLSearchParams();
+  if (state.cursor) params.set("cursor", state.cursor);
+  try {
+    const page = await api(`/api/batches?${params}`);
+    for (const batch of page.batches) {
+      const tr = document.createElement("tr");
+      const when = document.createElement("td");
+      when.textContent = new Date(batch.created_at).toLocaleString();
+      const transactions = document.createElement("td");
+      transactions.className = "num";
+      transactions.textContent = String(batch.transactions);
+      const flagged = document.createElement("td");
+      flagged.className = "num";
+      flagged.textContent = String(batch.flagged);
+      const highest = document.createElement("td");
+      highest.className = "num";
+      highest.textContent = String(batch.highest_score);
+      const actions = document.createElement("td");
+      actions.className = "num";
+      const remove = document.createElement("button");
+      remove.className = "delete";
+      remove.type = "button";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", async event => {
+        event.stopPropagation();
+        if (!confirm("Delete this batch and its cases?")) return;
+        try {
+          await api(`/api/batches/${batch.id}`, {method: "DELETE"});
+          await Promise.all([loadBatches(true), loadCases(), loadStats()]);
+        } catch (error) {
+          say(error.message, "error");
+        }
+      });
+      actions.append(remove);
+      tr.append(when, transactions, flagged, highest, actions);
+      $("batch-rows").append(tr);
+    }
+    state.cursor = page.nextCursor;
+    $("more").hidden = !page.nextCursor;
+  } catch (error) {
+    say(error.message, "error");
+  }
+}
+
+async function boot() {
+  $("input").value = SAMPLE;
+  try {
+    const session = await api("/api/session");
+    state.signedIn = session.signedIn;
+  } catch {
+    state.signedIn = false;
+  }
+  $("who").textContent = state.signedIn ? "Signed in" : "Not signed in";
+  if (!state.signedIn) {
+    $("account").hidden = false;
+    $("score").disabled = true;
+    say("Sign in with ChatGPT to score batches and keep your cases.", "error");
+    return;
+  }
+  $("account").hidden = true;
+  say("Load the example or paste your own batch.");
+  await Promise.all([loadCases(), loadStats(), loadBatches(true)]);
+}
+
+$("score").addEventListener("click", score);
+$("sample").addEventListener("click", () => { $("input").value = SAMPLE; say("Example loaded."); });
+$("filter").addEventListener("change", loadCases);
+$("more").addEventListener("click", () => loadBatches(false));
+$("confirm").addEventListener("click", () => review("confirmed"));
+$("dismiss").addEventListener("click", () => review("dismissed"));
+$("reopen").addEventListener("click", () => review("open"));
+$("close-detail").addEventListener("click", () => { $("detail-card").hidden = true; });
+boot();

@@ -1,60 +1,82 @@
 # FraudScape Risk Engine
 
-Inspect explainable risk signals in a synthetic stream of transactions.
+Score a batch of transactions, see exactly why each one scored, and review the flagged accounts as cases.
 
-The engine scores transactions independently per account using a ten-minute sliding window. It flags large payments, bursts, and high cumulative spend. These thresholds illustrate rules-based triage and have no measured predictive validity. Amounts are integer cents and timestamps are nondecreasing epoch seconds.
+The original Python demo is still here and still tested. The product is the hosted Worker in `hosting/`.
 
-## Run locally
+## What it does
 
-Use Python 3.11 or later. The core demo uses only the Python standard library.
+- **Scores a batch with three stated rules.** A payment of 500.00 or more, four or more payments from one account inside ten minutes, or more than 1,000.00 from one account inside that window. Thirty points per rule. Every scored row lists the rules that fired, so the score is never a black box.
+- **Groups flagged accounts into cases.** One case per account per batch, worst first, with the rules that fired, how many payments were flagged, and the total moved.
+- **Keeps a review decision.** Open, confirmed or dismissed, with a note and a timestamp, stored per account and filterable.
+- **Stays private per account.** Every batch, transaction, case and decision is scoped to the signed-in account. Another account gets a 404, never a peek.
+- **Ships a real console.** Paste CSV or JSON, score it, see the batch summary and its cases, open a case to see the flagged payments on a timeline, and record the decision. Batch history with per-batch delete and a CSV export of cases.
+
+## What it does not do
+
+- **No model and no learning.** The rules are fixed, deterministic and printed in the interface. There is no training, scoring drift or probability.
+- **No real money movement and no bank integration.** Amounts are integer cents in a batch you paste.
+- **Not a fraud verdict.** It is a triage list; confirming a case records your judgement, it does not prove anything.
+- **No streaming or real-time ingestion.** A batch is scored once, up to 1,000 transactions and 500 accounts.
+- **No team views, roles or assignment.**
+
+## Run it locally
+
+The product is a Cloudflare Worker with a D1 database. Node 22+ is enough for the tests.
+
+```sh
+npm ci
+npm run check
+npm test        # rules, sliding window, validation, isolation, reviews, limits
+npm run build   # dist/server/index.js
+```
+
+`npx wrangler dev` with a D1 binding named `DB` runs it locally.
+
+The original Python demo:
 
 ```sh
 python app.py
-```
-
-Open http://127.0.0.1:8000 to edit the checked-in sample and run the analysis.
-
-```sh
 python -m unittest -v
-python benchmark.py
-docker build -t portfolio-app .
-docker run --rm -p 127.0.0.1:8000:8000 -v portfolio-data:/data portfolio-app
 ```
 
-## Architecture
+## API
 
-```mermaid
-flowchart LR
-  Browser[Browser] --> API[HTTP JSON API]
-  API --> Engine[Analysis engine]
-  API --> Store[SQLite run history]
-  Tests[Tests and benchmark] --> Engine
+Every `/api` route except `/api/session` requires the platform's signed-in identity (`oai-authenticated-user-id`, supplied by the host).
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/session` | `{signedIn}` |
+| POST | `/api/batches` | `{transactions:[...]}` or `{text:"csv"}` -> batch summary and cases |
+| GET | `/api/batches?cursor=&limit=` | Batch history, keyset paginated |
+| GET | `/api/batches/:id` | Batch detail: every scored transaction and every case |
+| DELETE | `/api/batches/:id` | Delete a batch with its transactions and cases |
+| GET | `/api/cases?decision=` | Cases across batches, filtered by decision |
+| POST | `/api/batches/:id/cases/:account/review` | `{decision, note}` -> updated case |
+| GET | `/api/stats` | Batch, transaction, flagged and decision counts |
+| GET | `/api/export.csv` | Cases as CSV |
+| GET | `/health` | `{ok, db, version, rules}`; `503` when D1 is unreachable |
+| GET | `/metrics` | Request counters |
+
+Limits: 64 KiB request body, 1,000 transactions, 500 accounts, 120 requests per account per minute.
+
+## Data
+
+`batches`, `scored_transactions` and `cases` in D1, every row carrying `owner_id`. See `drizzle/0001_risk.sql`. The Worker creates the same schema on first use.
+
+## Tests
+
+13 tests: each rule fires for its stated reason, the ten-minute window slides, bad input is rejected with the position that failed, grouping and ordering, CSV and JSON parsing, CSV export, account isolation on read/delete/review/list, review persistence and filtering, stats, request-size and rate limits.
+
+## Layout
+
+```
+hosting/engine.mjs   rules, window, grouping, CSV
+hosting/store.mjs    D1 queries, always scoped by owner
+hosting/worker.mjs   routing, identity, limits, health, metrics
+hosting/ui.client    console
+test/                rule and worker tests
+engine.py, app.py    original Python demo
 ```
 
-`POST /api/run` accepts up to 64 KiB of JSON. The example input and expected output are in `public/sample.json` and `expected.json`. SQLite retains the last 100 successful results. The demo uses one shared on-disk store, so use synthetic data. It binds to loopback by default and needs a managed ingress with authentication and request limits for private data or an exposed deployment.
-
-Benchmarks use 100 warm-up calls and 1,000 timed calls against the sample. They exclude HTTP and SQLite overhead. The workflow builds and smoke-tests the image when GitHub Actions executes the workflow.
-
-## Browser demo
-
-[Run the sample engine](https://pbalachandra123.github.io/demos.html?project=FraudScape-Risk-Engine). The browser runs the Python engine via WebAssembly. Run locally or use the container for the HTTP API and persistent run history. Successful main-branch CI runs export the smoke-tested image as a GitHub Actions artifact for seven days.
-
-## Synthetic workload
-
-Run `python workload.py` to regenerate [1,000 transactions](workload.json) and time 300 independent batches after 25 warmups. Seed 42 combines 980 purchases with a skewed account mix and lunchtime/evening peaks, plus four scripted bursts of five payments. Time is seconds since midnight. No bank data or verified fraud labels are used.
-
-[Recorded run](workload-result.json) on Linux x86-64, Python 3.12.16. Median 0.925 ms, nearest-rank p95 1.137 ms per 1,000-row batch. 18 payments triggered at least one rule. This measures in-process scoring only, excluding parsing, network and database costs. Flag count does not measure accuracy.
-
-## Offline evaluation and review
-
-Run `python replay.py` for 100 independent batches of 1,000 generated payments. The [result](evidence/replay.json) excludes HTTP and persistence. Review checkboxes in the local UI reset on rerun.
-
-Download [creditcard.csv](https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv) from the [TensorFlow example](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data). Install pandas 2.2.3 and scikit-learn 1.8.0 separately and run `python classifier.py creditcard.csv`. See the [chronological holdout](evidence/holdout.json). Logistic regression missed 33 of 75 positives and flagged 7 negatives. The amount-only baseline detected 4 of 75. The dataset lacks account IDs, so this experiment cannot validate the sliding window. The classifier runs offline only.
-
-## Local case review
-
-Add a unique synthetic string `id` to each payment. Use `python review.py ingest < payments.json`, then `python review.py list` and `python review.py escalate --case HASH` or `dismiss`. The local SQLite queue retains hashed IDs, payment fingerprints, signals and timestamped decisions until its owner removes the database. Keep this single-operator demo on a private device with synthetic data. Hashes do not anonymize payments. Replay is idempotent for unchanged batches. The window resets between batches. Browser review ticks remain separate.
-
-## Local API controls and load checks
-
-When RUN_TOKEN is set, POST /api/run requires the matching bearer token. Use an API client in this mode. The sample UI sends no credentials. STORE_RESULTS=0 skips SQLite writes for future runs. It does not erase historical results. Neither setting creates user accounts. Keep this development server on loopback with synthetic inputs. Avoid sensitive information in saved runs. Run `python load_check.py` from the repository root to replay the bundled sample against a temporary local SQLite database. See evidence/load.json for measured latency and failures by concurrency level.
+MIT.
