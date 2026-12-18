@@ -1,0 +1,13 @@
+name = "fraudscape-risk-engine"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fraudscape-risk-engine"
+database_id = "6a3d6b83-e4ff-414c-8610-12e50c9dee24"
+
+[vars]
+GOOGLE_CLIENT_ID = "477614136986-t0tuerfti7ftenj21l6e7m6r9bhv7p91.apps.googleusercontent.com"
+ALLOWED_EMAIL = "pbalachandra002@gmail.com"

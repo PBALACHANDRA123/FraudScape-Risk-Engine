@@ -270,20 +270,31 @@ async function loadBatches(reset = false) {
 
 async function boot() {
   $("input").value = SAMPLE;
+  let session = {};
   try {
-    const session = await api("/api/session");
+    session = await api("/api/session");
     state.signedIn = session.signedIn;
   } catch {
     state.signedIn = false;
   }
-  $("who").textContent = state.signedIn ? "Signed in" : "Not signed in";
+  const onCloudflare = location.hostname.endsWith(".workers.dev");
+  $("who").textContent = state.signedIn ? (session.email || "Signed in") : "Not signed in";
   if (!state.signedIn) {
     $("account").hidden = false;
+    if (onCloudflare) {
+      $("account").textContent = "Sign in with Google";
+      $("account").href = session.loginUrl || "/auth/login";
+      say("Sign in with Google to score batches and keep your cases.", "error");
+    } else {
+      $("account").textContent = "Sign in with ChatGPT";
+      $("account").href = "/signin-with-chatgpt?return_to=/";
+      say("Sign in with ChatGPT to score batches and keep your cases.", "error");
+    }
     $("score").disabled = true;
-    say("Sign in with ChatGPT to score batches and keep your cases.", "error");
     return;
   }
   $("account").hidden = true;
+  $("signout").hidden = false;
   say("Load the example or paste your own batch.");
   await Promise.all([loadCases(), loadStats(), loadBatches(true)]);
 }
