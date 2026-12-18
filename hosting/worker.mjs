@@ -21,9 +21,19 @@ const assets = new Map([
 ]);
 const hits = new Map();
 const counters = new Map();
+const durations = new Map();
+const BUCKETS = [25, 50, 100, 250, 500, 1000, 2500];
 
 const json = (value, status = 200) => Response.json(value, {status, headers: SECURITY});
 const count = name => counters.set(name, (counters.get(name) || 0) + 1);
+
+function observe(route, ms) {
+  const stats = durations.get(route) || {count: 0, sum: 0, buckets: BUCKETS.map(() => 0)};
+  stats.count += 1;
+  stats.sum += ms;
+  BUCKETS.forEach((bound, i) => { if (ms <= bound) stats.buckets[i] += 1; });
+  durations.set(route, stats);
+}
 
 function limited(key, limit, windowMs) {
   const now = Date.now();
@@ -42,7 +52,7 @@ function requestId(header) {
 }
 
 function log(level, event, fields = {}) {
-  const line = JSON.stringify({ts: new Date().toISOString(), level, event, ...fields});
+  const line = JSON.stringify({ts: new Date().toISOString(), service: 'fraudscape', level, event, ...fields});
   (level === 'error' || level === 'warn' ? console.error : console.log)(line);
 }
 
@@ -85,7 +95,7 @@ export default {
       return new Response(response.body, {status: response.status, headers});
     } catch (error) {
       status = statusFor(error);
-      log(status >= 500 ? 'error' : 'warn', 'request_failed', {requestId: rid, route, status, message: error?.message});
+      log(status >= 500 ? 'error' : 'warn', 'request_failed', {requestId: rid, route, status, failure: status >= 500 ? 'internal' : 'invalid_request'});
       return new Response(JSON.stringify({error: messageFor(error), requestId: rid}), {
         status,
         headers: {...SECURITY, 'Content-Type': 'application/json; charset=utf-8', 'X-Request-Id': rid}
@@ -94,7 +104,8 @@ export default {
       const ms = Math.round((performance.now() - started) * 100) / 100;
       count(`route:${route}:${status}`);
       count('requests');
-      log('info', 'request', {requestId: rid, method: request.method, route, status, durationMs: ms});
+      observe(route, ms);
+      log(status >= 500 ? 'error' : 'info', 'request', {requestId: rid, method: request.method, route, status, durationMs: ms});
     }
   }
 };
@@ -107,8 +118,8 @@ function label(path, method) {
   if (path === '/auth/callback') return 'GET /auth/callback';
   if (path === '/auth/logout') return 'GET /auth/logout';
   if (path === '/api/session') return 'GET /api/session';
-  if (path === '/api/batches') return `${method} /api/batches`;
-  if (/^\/api\/batches\/[\w-]+$/.test(path)) return `${method} /api/batches/:id`;
+  if (path === '/api/batches') return `${['GET', 'POST', 'DELETE'].includes(method) ? method : 'OTHER'} /api/batches`;
+  if (/^\/api\/batches\/[\w-]+$/.test(path)) return `${['GET', 'POST', 'DELETE'].includes(method) ? method : 'OTHER'} /api/batches/:id`;
   if (/^\/api\/batches\/[\w-]+\/cases\/[^/]+\/review$/.test(path)) return 'POST review';
   if (path === '/api/cases') return 'GET /api/cases';
   if (path === '/api/stats') return 'GET /api/stats';
@@ -131,7 +142,7 @@ async function handle({request, env, url, rid}) {
     let latency = 0;
     const started = performance.now();
     try {
-      await env.DB.prepare('SELECT 1 AS ok').first();
+      db = (await env.DB.prepare('SELECT 1 AS ok').first())?.ok === 1;
     } catch {
       db = false;
     }
@@ -142,6 +153,14 @@ async function handle({request, env, url, rid}) {
   if (request.method === 'GET' && path === '/metrics') {
     const lines = ['# TYPE fraudscape_requests_total counter'];
     for (const [key, value] of counters) lines.push(`fraudscape_requests_total{route="${key}"} ${value}`);
+    lines.push('# TYPE fraudscape_request_duration_milliseconds histogram');
+    for (const [route, stats] of durations) {
+      const name = 'fraudscape_request_duration_milliseconds';
+      BUCKETS.forEach((bound, i) => lines.push(`${name}_bucket{route="${route}",le="${bound}"} ${stats.buckets[i]}`));
+      lines.push(`${name}_bucket{route="${route}",le="+Inf"} ${stats.count}`,
+        `${name}_sum{route="${route}"} ${stats.sum.toFixed(2)}`,
+        `${name}_count{route="${route}"} ${stats.count}`);
+    }
     return new Response(lines.join('\n') + '\n', {headers: {...SECURITY, 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8'}});
   }
 
