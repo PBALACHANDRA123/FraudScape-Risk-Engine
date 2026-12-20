@@ -1,5 +1,11 @@
 # FraudScape Risk Engine
 
+[Live app](https://fraudscape-risk-engine.pbalachandra002.workers.dev/) · [Code](https://github.com/PBALACHANDRA123/FraudScape-Risk-Engine)
+
+Sign-in is limited to one Google account, so the screenshot is the running console rather than a public demo.
+
+![A batch scored: one flagged account at 90, the three rules that fired, and the cases list](docs/screenshots/console.png)
+
 Score a batch of transactions, see exactly why each one scored, and review the flagged accounts as cases.
 
 The original Python demo is still here and still tested. The product is the hosted Worker in `hosting/`.
