@@ -1,8 +1,8 @@
 # FraudScape Risk Engine
 
-[Live app](https://fraudscape-risk-engine.pbalachandra002.workers.dev/) · [Code](https://github.com/PBALACHANDRA123/FraudScape-Risk-Engine)
+[Run the public sample](https://relay-langgraph-orchestrator.pbalachandra002.workers.dev/projects/fraudscape) · [CI](https://github.com/PBALACHANDRA123/FraudScape-Risk-Engine/actions/workflows/ci.yml) · [Owner console](https://fraudscape-risk-engine.pbalachandra002.workers.dev/) · [Code](https://github.com/PBALACHANDRA123/FraudScape-Risk-Engine)
 
-Sign-in is limited to one Google account, so the screenshot is the running console rather than a public demo.
+Try the four synthetic payments without signing in. The scores are **0, 0, 30, 90**. Only the owner can store cases in the console below.
 
 ![A batch scored: one flagged account at 90, the three rules that fired, and the cases list](docs/screenshots/console.png)
 
@@ -12,7 +12,7 @@ The original Python demo is still here and still tested. The product is the host
 
 ## What it does
 
-- **Scores a batch with three stated rules.** A payment of 500.00 or more, four or more payments from one account inside ten minutes, or more than 1,000.00 from one account inside that window. Thirty points per rule. Every scored row lists the rules that fired, so the score is never a black box.
+- **Scores a batch with three stated rules.** A payment of 500.00 or more, four or more payments from one account inside ten minutes, or at least 1,000.00 from one account inside that window. Thirty points per rule. Every scored row lists the rules that fired, so the score is never a black box.
 - **Groups flagged accounts into cases.** One case per account per batch, worst first, with the rules that fired, how many payments were flagged, and the total moved.
 - **Keeps a review decision.** Open, confirmed or dismissed, with a note and a timestamp, stored per account and filterable.
 - **Stays private per account.** Every batch, transaction, case and decision is scoped to the signed-in account. Another account gets a 404, never a peek.
@@ -25,6 +25,28 @@ The original Python demo is still here and still tested. The product is the host
 - **Not a fraud verdict.** It is a triage list; confirming a case records your judgement, it does not prove anything.
 - **No streaming or real-time ingestion.** A batch is scored once, up to 1,000 transactions and 500 accounts.
 - **No team views, roles or assignment.**
+
+## Why the window boundary matters
+
+For a payment at time `t`, count the same account’s payments in **(t − 600, t]**. Input amounts are integer cents. Three payments of 350.00, 350.00 and 300.00 at seconds 0, 1 and 599 total exactly 1,000.00 and trigger one signal. Move the last payment to second 600 and the first payment expires. The score drops from 30 to 0.
+
+The [Worker](hosting/engine.mjs) scans the ordered batch with a single expiry cursor and keeps a count and sum per account. Each row enters and leaves at most once. Scoring takes expected O(n) time and O(a) additional state for a accounts, excluding input and scored output. Grouping and sorting cases is a separate step. The [Python reference](engine.py) uses a deque per account.
+
+## Reproduce the result
+
+Run these commands from the repository root with Python 3.12 and Node 24.
+
+```sh
+python -m unittest -v
+node --test test/engine.test.mjs
+python workload.py
+```
+
+The [cross-language test](test_parity.py) compares both engines to an independent, deliberately slow rescan of the preceding payments. The fixtures cover equal timestamps, expiry and interleaved accounts. It skips the JavaScript comparison if Node is missing.
+
+[Recorded benchmark](workload-result.json) · [Generator and timing loop](workload.py)
+
+The benchmark replays the **same 1,000 synthetic payments** 300 times after 25 warm-ups. The recorded median is 0.925 ms per batch with 18 flagged rows. Only the Python scoring call is timed. HTTP, database work and case review are excluded. Timing varies by machine. A flag measures a rule match and says nothing about real-world fraud accuracy.
 
 ## Run it locally
 
@@ -72,7 +94,7 @@ Limits: 64 KiB request body, 1,000 transactions, 500 accounts, 120 requests per 
 
 ## Tests
 
-13 tests: each rule fires for its stated reason, the ten-minute window slides, bad input is rejected with the position that failed, grouping and ordering, CSV and JSON parsing, CSV export, account isolation on read/delete/review/list, review persistence and filtering, stats, request-size and rate limits.
+Tests cover rule boundaries, CSV import and export, account isolation, review persistence, grouped case ordering, request limits and the two scoring implementations.
 
 ## Layout
 

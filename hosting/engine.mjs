@@ -1,10 +1,10 @@
-// Explainable risk scoring over an ordered transaction stream.
+// Explainable risk scoring over an time-ordered transaction batch.
 //
 // Rules are deliberately simple and stated in the output, so an analyst can see
 // exactly why a transaction scored:
 //   large_payment       a single payment of 500.00 or more
 //   payment_burst       four or more payments from one account inside 10 minutes
-//   high_window_spend   more than 1,000.00 from one account inside that window
+//   high_window_spend   at least 1,000.00 from one account inside that window
 // Score is 30 per signal. Nothing here is a fraud verdict; it is a triage list.
 
 export class BatchError extends Error {
@@ -23,11 +23,11 @@ export const MAX_ACCOUNTS = 500;
 export const RULES = Object.freeze([
   {id: "large_payment", label: "Large payment", detail: "a single payment of 500.00 or more"},
   {id: "payment_burst", label: "Payment burst", detail: "four or more payments in ten minutes"},
-  {id: "high_window_spend", label: "High window spend", detail: "more than 1,000.00 in ten minutes"}
+  {id: "high_window_spend", label: "High window spend", detail: "at least 1,000.00 in ten minutes"}
 ]);
 
 function integer(value, name) {
-  if (!Number.isInteger(value)) throw new BatchError(`${name} must be a whole number.`, "invalid_type");
+  if (!Number.isSafeInteger(value)) throw new BatchError(`${name} must be a safe whole number.`, "invalid_type");
   return value;
 }
 
@@ -37,8 +37,7 @@ export function scoreTransactions(rows) {
   if (rows.length > MAX_TRANSACTIONS) throw new BatchError(`A batch is limited to ${MAX_TRANSACTIONS} transactions.`, "too_large");
 
   const windows = new Map();
-  const totals = new Map();
-  const accounts = new Set();
+  let expired = 0;
   let previous = 0;
   const scored = [];
 
@@ -58,21 +57,26 @@ export function scoreTransactions(rows) {
       throw new BatchError(`Transaction ${position}: amount must be between 0.01 and 1,000,000.00.`, "invalid_amount");
     }
     previous = time;
-    accounts.add(account);
-    if (accounts.size > MAX_ACCOUNTS) throw new BatchError(`A batch is limited to ${MAX_ACCOUNTS} accounts.`, "too_many_accounts");
-
-    const window = windows.get(account) || [];
-    let total = totals.get(account) || 0;
-    while (window.length && window[0].time <= time - WINDOW_SECONDS) total -= window.shift().cents;
-    window.push({time, cents});
-    total += cents;
-    windows.set(account, window);
-    totals.set(account, total);
+    // The whole batch is time ordered. Each payment leaves the window once,
+    // even if its account never appears again. Zero counts retain batch cardinality.
+    while (expired < index && rows[expired].time <= time - WINDOW_SECONDS) {
+      const old = rows[expired++];
+      const ledger = windows.get(old.account);
+      ledger.count -= 1;
+      ledger.total -= old.cents;
+    }
+    if (!windows.has(account)) {
+      if (windows.size >= MAX_ACCOUNTS) throw new BatchError(`A batch is limited to ${MAX_ACCOUNTS} accounts.`, "too_many_accounts");
+      windows.set(account, {count: 0, total: 0});
+    }
+    const ledger = windows.get(account);
+    ledger.count += 1;
+    ledger.total += cents;
 
     const signals = [];
     if (cents >= 50000) signals.push("large_payment");
-    if (window.length >= 4) signals.push("payment_burst");
-    if (total >= 100000) signals.push("high_window_spend");
+    if (ledger.count >= 4) signals.push("payment_burst");
+    if (ledger.total >= 100000) signals.push("high_window_spend");
     scored.push({position, account, time, cents, score: 30 * signals.length, signals});
   });
 
@@ -124,7 +128,7 @@ export function parseCsv(text) {
   const rows = [];
   for (const [index, line] of lines.entries()) {
     const cells = line.split(",").map(cell => cell.trim().replace(/^"|"$/g, ""));
-    if (index === 0 && /account/i.test(cells[0])) continue;
+    if (index === 0 && cells.join(",").toLowerCase() === "account,time,cents") continue;
     if (cells.length !== 3) throw new BatchError(`Line ${index + 1}: expected account,time,cents.`, "bad_csv");
     const [account, time, cents] = cells;
     rows.push({account, time: Number(time), cents: Number(cents)});

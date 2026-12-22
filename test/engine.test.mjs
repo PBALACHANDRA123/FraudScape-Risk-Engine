@@ -70,3 +70,27 @@ test("CSV export names the rules that fired", () => {
   assert.match(header, /account,score,signals/);
   assert.match(row, /demo-1,90,high_window_spend large_payment payment_burst,2,4,1150\.00/);
 });
+
+test("ten minutes excludes the left endpoint, spend includes exactly 100000 cents", () => {
+  for (const [last, at, score] of [[29999, 599, 0], [30000, 599, 30], [30001, 599, 30], [30000, 600, 0]]) {
+    const batch = [35000, 35000, last].map((cents, i) => ({account: "a", time: [0, 1, at][i], cents}));
+    assert.equal(scoreTransactions(batch).at(-1).score, score);
+  }
+});
+
+test("multiple accounts can expire together before a new burst", () => {
+  const batch = ["a", "b", "a", "b", "a", "a", "a", "a"].map((account, i) =>
+    ({account, time: i < 4 ? 1 : 601, cents: 1000}));
+  assert.deepEqual(scoreTransactions(batch).map(row => row.score), [0, 0, 0, 0, 0, 0, 0, 30]);
+});
+
+test("account IDs are data even when they include the word account", () => {
+  assert.equal(parseCsv("account-01,10,400")[0].account, "account-01");
+  assert.equal(parseCsv("ACCOUNT, TIME, CENTS\naccount,11,300")[0].account, "account");
+});
+
+test("the distinct-account cap covers the batch even after old payments expire", () => {
+  const batch = Array.from({length: 501}, (_, i) => ({account: String(i), time: 601*i, cents: 1}));
+  assert.equal(scoreTransactions(batch.slice(0, 500)).length, 500);
+  assert.throws(() => scoreTransactions(batch), {code: "too_many_accounts"});
+});
